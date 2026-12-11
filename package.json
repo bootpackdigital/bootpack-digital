@@ -2,10 +2,10 @@
 	"name": "bootpack-svelte",
 	"version": "0.0.1",
 	"scripts": {
-		"dev": "vite dev",
-		"build": "bun --bun vite build",
+		"dev": "vp dev",
+		"build": "bun --bun vp build",
 		"start": "bun ./migrate.ts && bun ./server.js",
-		"preview": "vite preview",
+		"preview": "vp preview",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "vp fmt --check . && vp lint .",
@@ -39,7 +39,7 @@
 		"svg-pathdata": "^9.0.0",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"vite": "^8.4.1",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
 		"vite-plus": "^1.9.0"
 	},
 	"type": "module",
@@ -53,5 +53,9 @@
 	"packageManager": "bun@1.4.4",
 	"imports": {
 		"#lib/*": "./src/lib/*"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+		"vitest": "5.1.2"
 	}
 }

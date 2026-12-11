@@ -1,7 +1,7 @@
 # =====================================================================
 # Runtime image for Bootpack Digital.
 #
-# This image is NOT where the app is built. `bun install` and `vite build` run
+# This image is NOT where the app is built. `bun install` and `vp build` run
 # on the GitHub runner (see .github/actions/build-image), so the build context
 # arriving here is a tree that has already been installed and built, and this
 # file only lays it into a Bun image and drops privileges.
