@@ -36,14 +36,13 @@ ENV NODE_ENV=production \
 # svelte, drizzle-orm, postgres and friends at runtime (build tooling such as
 # @sveltejs/kit is bundled into the server output and needs no runtime install).
 # The runner has already reinstalled it without devDependencies, so what arrives is
-# the runtime set; `drizzle-kit migrate` also needs drizzle/, drizzle.config.ts
-# and the schema, which is why drizzle-kit is a dependency and src/ stays.
+# the runtime set; the boot-time migration (migrate.ts) also needs drizzle/.
 # .dockerignore keeps the rest of the build-only files (the .svelte-kit
 # intermediates, the imagetools cache) out.
 #
 # The base image ships an unprivileged `bun` user (uid/gid 1000) but still
 # defaults to root. Copy the tree with that ownership and drop to it, so neither
-# the drizzle-kit migration nor the server runs as root inside the container.
+# the boot-time migration nor the server runs as root inside the container.
 # Ownership matters as well as the USER: bun writes into node_modules/.cache.
 COPY --chown=bun:bun . ./
 USER bun
@@ -54,7 +53,8 @@ EXPOSE 3000
 # injected by Dokploy as container env vars and read through
 # `$env/dynamic/private`, so none of it is needed to produce this image.
 #
-# `start` = `bun run db:migrate && bun ./server.js`. A failed migration exits
-# non-zero before the server binds, so the new container never becomes healthy
-# and Dokploy keeps the previous one serving.
+# `start` = `bun ./migrate.ts && bun ./server.js`. migrate.ts waits up to 90s
+# for Postgres to accept connections (logging the real error on each retry);
+# a failed migration exits non-zero before the server binds, so the new
+# container never becomes healthy and Dokploy keeps the previous one serving.
 CMD ["bun", "run", "start"]
