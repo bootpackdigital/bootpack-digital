@@ -31,29 +31,59 @@ const TRANSIENT_CODES = new Set([
 	'CONNECTION_CLOSED',
 	'CONNECTION_ENDED',
 	'CONNECTION_DESTROYED',
-	'57P03' // cannot_connect_now: the database system is starting up
+	'EHOSTUNREACH',
+	'ENETUNREACH',
+	'EADDRNOTAVAIL',
+	'EPIPE',
+	'ECONNABORTED',
+	'57P01', // admin_shutdown: Postgres is stopping (restart / image upgrade)
+	'57P02', // crash_shutdown
+	'57P03', // cannot_connect_now: the database system is starting up
+	'53300' // too_many_connections
 ]);
 
 // drizzle-orm wraps driver errors in DrizzleQueryError ("Failed query: ..."),
 // which hides the code and message that say why; unwrap to the root cause.
 function rootCause(err: unknown): unknown {
 	let current = err;
-	while (current instanceof Error && current.cause !== undefined) current = current.cause;
+	while (current instanceof Error && current.cause != null) current = current.cause;
 	return current;
+}
+
+// Bun rejects a connect to a multi-address host (e.g. dual-stack DNS) with an
+// AggregateError: empty message, per-address errors in `.errors`, and no
+// `.code` when those errors disagree.
+function subErrors(root: unknown): unknown[] | undefined {
+	return root instanceof AggregateError && root.errors.length > 0 ? root.errors : undefined;
 }
 
 function describe(err: unknown): string {
 	const root = rootCause(err);
+	const subs = subErrors(root);
+	if (subs && !(root as Error).message) return subs.map(describe).join('; ');
 	if (root instanceof Error) {
-		const code = (root as { code?: unknown }).code;
-		return typeof code === 'string' ? `${code}: ${root.message}` : root.message;
+		const { code, detail, hint } = root as { code?: unknown; detail?: unknown; hint?: unknown };
+		let text = typeof code === 'string' ? `${code}: ${root.message}` : root.message;
+		if (typeof detail === 'string' && detail) text += ` (detail: ${detail})`;
+		if (typeof hint === 'string' && hint) text += ` (hint: ${hint})`;
+		return text;
 	}
 	return String(root);
 }
 
 function isTransient(err: unknown): boolean {
-	const code = (rootCause(err) as { code?: unknown } | null)?.code;
+	const root = rootCause(err);
+	const subs = subErrors(root);
+	if (subs) return subs.every(isTransient);
+	const code = (root as { code?: unknown } | null)?.code;
 	return typeof code === 'string' && TRANSIENT_CODES.has(code);
+}
+
+// The failing statement, from drizzle's DrizzleQueryError wrapper, for real
+// (non-transient) migration failures.
+function failedQuery(err: unknown): string | undefined {
+	const query = (err as { query?: unknown } | null)?.query;
+	return typeof query === 'string' && query ? query : undefined;
 }
 
 const url = process.env.DATABASE_URL;
@@ -66,11 +96,14 @@ const deadline = Date.now() + MAX_WAIT_MS;
 
 for (let attempt = 1; ; attempt++) {
 	// onnotice: silence "schema drizzle already exists, skipping" NOTICE dumps.
-	const client = postgres(url, { max: 1, connect_timeout: 10, onnotice: () => {} });
+	// Keep the last attempt from running past the overall deadline.
+	const connectTimeout = Math.max(1, Math.min(10, Math.ceil((deadline - Date.now()) / 1000)));
+	const client = postgres(url, { max: 1, connect_timeout: connectTimeout, onnotice: () => {} });
 	try {
 		await migrate(drizzle(client), { migrationsFolder: './drizzle' });
 		console.log('[migrate] migrations applied');
-		await client.end();
+		// Migrations are committed; don't let a stalled socket close block boot.
+		await client.end({ timeout: 5 }).catch(() => {});
 		process.exit(0);
 	} catch (err) {
 		await client.end({ timeout: 1 }).catch(() => {});
@@ -82,6 +115,8 @@ for (let attempt = 1; ; attempt++) {
 			continue;
 		}
 		console.error(`[migrate] failed: ${describe(err)}`);
+		const query = failedQuery(err);
+		if (query) console.error(`[migrate] failing statement:\n${query}`);
 		process.exit(1);
 	}
 }
