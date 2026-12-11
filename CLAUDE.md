@@ -132,7 +132,9 @@ bun run db:studio     # Open Drizzle Studio
 Submissions POST JSON to `src/routes/api/contact/+server.ts`, which validates,
 inserts into the `contact_submissions` table via Drizzle, and sends a Telegram
 notification. The Drizzle schema lives in `src/lib/server/db/schema.ts`;
-generated SQL migrations land in `drizzle/`.
+generated SQL migrations land in `drizzle/`. In production, `bun run start`
+applies them via `migrate.ts` (not `drizzle-kit migrate`), which retries for up
+to 90s while Postgres is unreachable and logs the underlying error.
 
 ### Bootpack for Good application form
 

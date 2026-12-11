@@ -4,5 +4,5 @@
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "vite.config.js", "drizzle.config.ts", "playwright.config.ts"]
+	"include": ["src", "vite.config.js", "drizzle.config.ts", "migrate.ts", "playwright.config.ts"]
 }
