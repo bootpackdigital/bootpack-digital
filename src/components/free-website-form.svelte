@@ -3,6 +3,8 @@
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
+  let turnstile: ReturnType<typeof Turnstile> | undefined = $state();
+
   let submitted = $state(false);
   let isSubmitting = $state(false);
   let errorMessage = $state("");
@@ -31,7 +33,7 @@
 
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const turnstileToken = formData.get("cf-turnstile-response");
+    const turnstileToken = turnstile?.consumeToken() ?? "";
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
@@ -72,16 +74,12 @@
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your application";
-        if (typeof window !== "undefined" && window.turnstile) {
-          window.turnstile.reset();
-        }
+        turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage = "Oops! There was a problem submitting your application";
-      if (typeof window !== "undefined" && window.turnstile) {
-        window.turnstile.reset();
-      }
+      turnstile?.reset();
     } finally {
       isSubmitting = false;
     }
@@ -254,7 +252,7 @@
       ></textarea>
     </div>
     <div class={clsx("flex justify-start sm:col-span-2", "xl:justify-end")}>
-      <Turnstile />
+      <Turnstile bind:this={turnstile} />
     </div>
     {#if errorMessage}
       <p class="text-sm font-medium text-orange-700 sm:col-span-2" role="alert">
