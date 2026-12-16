@@ -3,6 +3,8 @@
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
+  let turnstile: ReturnType<typeof Turnstile> | undefined = $state();
+
   let submitted = $state(false);
   let isSubmitting = $state(false);
   let errors: Record<string, string> = {};
@@ -19,7 +21,7 @@
 
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const turnstileToken = formData.get("cf-turnstile-response");
+    const turnstileToken = turnstile?.consumeToken() ?? "";
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
@@ -56,17 +58,13 @@
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
-        if (typeof window !== "undefined" && window.turnstile) {
-          window.turnstile.reset();
-        }
+        turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage =
         "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
-      if (typeof window !== "undefined" && window.turnstile) {
-        window.turnstile.reset();
-      }
+      turnstile?.reset();
     } finally {
       isSubmitting = false;
     }
@@ -209,7 +207,7 @@
     </div>
   </div>
   <div class="flex justify-start mb-6 sm:justify-end">
-    <Turnstile />
+    <Turnstile bind:this={turnstile} />
   </div>
   {#if errorMessage}
     <p class="pb-3 text-sm font-medium text-orange-700">
