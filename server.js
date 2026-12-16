@@ -314,3 +314,25 @@ function safe_decode(value) {
 }
 
 console.log(`Listening on ${server_instance.url}`);
+
+// Graceful shutdown. Each deploy starts the new container, then SIGTERMs the
+// old one. Without a handler the default action kills the process by signal,
+// and `bun run start` logs that as `error: script "start" was terminated by
+// signal SIGTERM` on every deploy. Stop accepting connections, let in-flight
+// requests finish (bounded, so a hung request can't block shutdown), then exit
+// cleanly.
+const SHUTDOWN_GRACE_MS = 8_000;
+let shutting_down = false;
+
+/** @param {NodeJS.Signals} signal */
+async function shutdown(signal) {
+	if (shutting_down) return;
+	shutting_down = true;
+	console.log(`${signal} received, shutting down`);
+	setTimeout(() => process.exit(0), SHUTDOWN_GRACE_MS).unref();
+	await server_instance.stop();
+	process.exit(0);
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
