@@ -6,6 +6,10 @@
 	import Seo from '../../components/seo.svelte';
 </script>
 
+<svelte:head>
+	<script async src="https://bookameetingtime.com/embed.js"></script>
+</svelte:head>
+
 <Seo
 	title="Get in Touch with Bootpack Digital"
 	description="Do you have a project idea or an existing site that needs to be updated? Do you need an outside consultant? Get in touch!"
@@ -75,12 +79,13 @@
 					</p>
 					<a
 						class="inline-flex gap-2 items-center py-3 px-5 mt-6 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+						data-bookameetingtime-popup="https://bookameetingtime.com/embed/michael-bonner/bootpack-project-discussion-198efa"
+						data-bookameetingtime-title="Book Bootpack Project Discussion"
 						href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website"
 						rel="noopener noreferrer"
 						target="_blank"
 					>
 						Book a time
-						<span class="sr-only">(opens a new tab)</span>
 						<svg aria-hidden="true" class="size-4" fill="none" viewBox="0 0 20 20">
 							<path
 								d="m7 4 6 6-6 6"
