@@ -203,7 +203,7 @@
 		</p>
 		<p>
 			JobListing is our own product, but the work behind it is the same
-			<a href="/services#web-development">custom software development</a> we do for clients who need
+			<a href="/services/custom-software">custom software development</a> we do for clients who need
 			a tool built around how their team actually works.
 		</p>
 	</div>

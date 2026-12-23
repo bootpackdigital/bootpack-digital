@@ -314,7 +314,7 @@ olm admin lunch set <restaurant-id>`}</code
 		</p>
 		<p>
 			We built Office Lunch App the same way we build for clients. If your team needs a tool like
-			this one, that is what our <a href="/services#web-development">web application development</a>
+			this one, that is what our <a href="/services/custom-software">web application development</a>
 			work is for.
 		</p>
 	</div>

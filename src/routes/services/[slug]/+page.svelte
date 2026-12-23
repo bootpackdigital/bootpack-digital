@@ -68,6 +68,8 @@
 	title={service.seoTitle}
 	description={service.seoDescription}
 	canonical="/services/{service.slug}"
+	ogImage="/og-services.jpg"
+	ogImageAlt="{service.title} | Bootpack Digital"
 	{jsonLd}
 />
 

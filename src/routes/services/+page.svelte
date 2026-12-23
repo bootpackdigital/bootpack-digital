@@ -103,6 +103,8 @@
 	title="Design, Development, and SEO Services | Bootpack Digital"
 	description="Design and development for web and mobile applications, plus SEO built into every project. A Salt Lake City studio shipping websites, apps, and custom software."
 	canonical="/services"
+	ogImage="/og-services.jpg"
+	ogImageAlt="Bootpack Digital design, development, and SEO services"
 	jsonLd={[servicesJsonLd, faqJsonLd]}
 />
 
