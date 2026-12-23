@@ -4,6 +4,7 @@
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
 	import { resolve } from '$app/paths';
 	import { formatBlogPostDate } from '#lib/data/blog-posts.js';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 
 	import homepage from '../../../images/bookameetingtime-screenshots/homepage.png?enhanced';
 	import demo from '../../../images/bookameetingtime-screenshots/demo.png?enhanced';
@@ -13,59 +14,20 @@
 	import pricing from '../../../images/bookameetingtime-screenshots/pricing.png?enhanced';
 	import mobileDemo from '../../../images/bookameetingtime-screenshots/mobile-demo.png?enhanced';
 
+	const slug = 'introducing-book-a-meeting-time';
 	const headline = 'Introducing Book a Meeting Time';
 	const datePublished = '2026-12-23';
-	const canonical = '/blog/introducing-book-a-meeting-time';
-	const articleUrl = `https://bootpackdigital.com${canonical}`;
+	const canonical = `/blog/${slug}`;
 	const description =
 		'Book a Meeting Time gives you one booking link backed by your Google, Microsoft, and Apple calendars, with Zoom, Google Meet, or Teams built in.';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline,
-			datePublished,
-			dateModified: datePublished,
-			description,
-			image: 'https://bootpackdigital.com/og-blog-introducing-book-a-meeting-time.jpg',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': articleUrl
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: headline,
-					item: articleUrl
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug,
+		headline,
+		description,
+		datePublished,
+		image: `/og-blog-${slug}.jpg`
+	});
 </script>
 
 <Seo

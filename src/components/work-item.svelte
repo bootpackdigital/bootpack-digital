@@ -41,6 +41,9 @@
     ].filter((appLink) => !!appLink),
   );
 
+  const primaryHref = $derived(caseStudyLink ?? link);
+  const primaryIsExternal = $derived(!caseStudyLink);
+
   let media: HTMLAnchorElement;
   let videoEl = $state<HTMLVideoElement>();
   // The poster carries SSR and the first paint; the video only mounts on
@@ -97,14 +100,16 @@
 >
   <a
     bind:this={media}
+    aria-hidden={caseStudyLink ? "true" : undefined}
     class={clsx(
-      "relative block overflow-hidden bg-blue-100",
+      "relative block overflow-hidden bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
       featured ? "min-h-72 lg:min-h-[30rem]" : "rounded-md",
     )}
-    data-sveltekit-reload
-    href={link}
-    rel="noopener noreferrer"
-    target="_blank"
+    data-sveltekit-reload={primaryIsExternal ? "" : undefined}
+    href={primaryHref}
+    rel={primaryIsExternal ? "noopener noreferrer" : undefined}
+    tabindex={caseStudyLink ? -1 : undefined}
+    target={primaryIsExternal ? "_blank" : undefined}
   >
     <enhanced:img
       alt={title}
@@ -136,7 +141,9 @@
         tabindex="-1"
       ></video>
     {/if}
-    <span class="sr-only"> (opens a new tab)</span>
+    {#if primaryIsExternal}
+      <span class="sr-only"> (opens a new tab)</span>
+    {/if}
   </a>
 
   <div
@@ -155,13 +162,13 @@
         {featured ? "Featured project" : "Selected work"}
       </p>
       <a
-        class="block"
-        data-sveltekit-reload
-        href={link}
-        rel="noopener noreferrer"
-        target="_blank"
+        class="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+        data-sveltekit-reload={primaryIsExternal ? "" : undefined}
+        href={primaryHref}
+        rel={primaryIsExternal ? "noopener noreferrer" : undefined}
+        target={primaryIsExternal ? "_blank" : undefined}
       >
-        <h2
+        <h3
           class={clsx(
             "mt-3 font-bold tracking-tight hover:underline",
             featured
@@ -170,7 +177,7 @@
           )}
         >
           {title}
-        </h2>
+        </h3>
         <p
           class={clsx(
             "mt-4 text-base leading-7",
@@ -179,7 +186,9 @@
         >
           {description}
         </p>
-        <span class="sr-only"> (opens a new tab)</span>
+        {#if primaryIsExternal}
+          <span class="sr-only"> (opens a new tab)</span>
+        {/if}
       </a>
     </div>
 

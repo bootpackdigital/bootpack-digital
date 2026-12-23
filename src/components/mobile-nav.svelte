@@ -78,14 +78,25 @@
     </a>
 
     {#each navLinks as link (link.url)}
-      <a
-        class={`block text-navy-500 font-semibold text-xl py-2 px-4 rounded-lg ${
-          page.url.pathname === link.url && "bg-navy-100"
-        }`}
-        href={resolveRoute(link.url)}
-      >
-        {link.label}
-      </a>
+      {#if link.url === "/contact"}
+        <a
+          aria-current={page.url.pathname === link.url ? "page" : undefined}
+          class="block py-3 px-4 mt-2 w-full text-xl font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+          href={resolveRoute(link.url)}
+        >
+          {link.label}
+        </a>
+      {:else}
+        <a
+          aria-current={page.url.pathname === link.url ? "page" : undefined}
+          class={`block text-navy-500 font-semibold text-xl py-2 px-4 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 ${
+            page.url.pathname === link.url && "bg-navy-100"
+          }`}
+          href={resolveRoute(link.url)}
+        >
+          {link.label}
+        </a>
+      {/if}
     {/each}
 
     <div

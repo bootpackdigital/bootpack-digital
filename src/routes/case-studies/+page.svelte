@@ -9,7 +9,7 @@
 
 <Seo
 	title="Case Studies | Bootpack Digital"
-	description="See how we built a multi-site education platform for the National Energy Foundation and launched Wasatch Fabrication's custom operations software in under six weeks."
+	description="Real builds from Bootpack Digital: iOS and Android apps, custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds."
 	canonical="/case-studies"
 	ogImage="/og-case-studies.jpg"
 	ogImageAlt="Bootpack Digital case studies"
@@ -18,7 +18,7 @@
 		'@type': 'CollectionPage',
 		headline: 'Case Studies',
 		description:
-			"See how we built a multi-site education platform for the National Energy Foundation and launched Wasatch Fabrication's custom operations software in under six weeks.",
+			'Real builds from Bootpack Digital: iOS and Android apps, custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds.',
 		mainEntity: {
 			'@type': 'ItemList',
 			itemListElement: caseStudies.map((study, i) => ({
@@ -31,7 +31,7 @@
 />
 
 <ContentPageHero
-	description="See how we replaced repeated content updates with one shared platform and turned an operations workflow into working software in under six weeks."
+	description="iOS and Android apps, multi-site platforms, custom operations portals, interactive campaigns, and fast modern rebuilds. See how each project came together and what changed after launch."
 	eyebrow="Case studies"
 	heading="The full story behind the work, from first call to launch."
 	linkHref={resolve('work')}

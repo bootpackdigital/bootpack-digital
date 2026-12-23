@@ -5,6 +5,7 @@
 	import LinkArrow from '../../components/link-arrow.svelte';
 	import Seo from '../../components/seo.svelte';
 	import TopoHeroBg from '../../components/topo-hero-bg.svelte';
+	import { buildFaqPageJsonLd } from '#lib/seo/schema.js';
 
 	const facts = [
 		{ value: 'One website', label: 'Built each quarter' },
@@ -71,6 +72,10 @@
 			a: 'No. Because you own the Git repository, you can make updates yourself using AI tools like Claude Code or ChatGPT, hand it to a volunteer, or hire anyone you like.'
 		}
 	];
+
+	const faqJsonLd = buildFaqPageJsonLd(
+		faqs.map((faq) => ({ question: faq.q, answer: faq.a }))
+	);
 </script>
 
 {#snippet check(extra: string)}
@@ -89,11 +94,12 @@
 {/snippet}
 
 <Seo
-	title="Bootpack for Good | Free websites for Salt Lake organizations doing good"
-	description="Each quarter, Bootpack Digital builds a free, brand-matched website for one Salt Lake-area nonprofit or community organization doing good. You own the code and control the deployment. Apply today."
+	title="Bootpack for Good | Free Salt Lake Nonprofit Websites"
+	description="Each quarter, Bootpack Digital builds a free, brand-matched website for one Salt Lake-area nonprofit or community group. You own the code. Apply today."
 	canonical="/bootpack-for-good"
 	ogImage="/og-bootpack-for-good.jpg"
 	ogImageAlt="Bootpack for Good: free websites for Salt Lake organizations doing good"
+	jsonLd={faqJsonLd}
 />
 
 <section class="overflow-hidden relative bg-blue-50">

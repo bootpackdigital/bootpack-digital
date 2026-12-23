@@ -1,64 +1,26 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { formatBlogPostDate } from '#lib/data/blog-posts.js';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import cover from '../../../images/when-to-build-a-custom-tool.jpg?w=480;800;1200&enhanced';
 
+	const slug = 'when-to-build-a-custom-tool';
 	const headline = 'When to stop duct-taping spreadsheets and build a custom tool';
 	const description =
 		'How to tell when spreadsheets, forms, and chat threads are slowing your team down, when to keep them, and how to scope a small custom tool that fits.';
 	const datePublished = '2026-12-22';
-	const canonical = '/blog/when-to-build-a-custom-tool';
-	const articleUrl = `https://bootpackdigital.com${canonical}`;
+	const canonical = `/blog/${slug}`;
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline,
-			datePublished,
-			dateModified: datePublished,
-			description,
-			image: 'https://bootpackdigital.com/og-blog-when-to-build-a-custom-tool.jpg',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': articleUrl
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: headline,
-					item: articleUrl
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug,
+		headline,
+		description,
+		datePublished,
+		image: `/og-blog-${slug}.jpg`
+	});
 </script>
 
 <Seo

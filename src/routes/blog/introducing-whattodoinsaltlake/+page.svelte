@@ -11,57 +11,20 @@
 	import suggest from '../../../images/whattodoinsaltlake-screenshots/suggest.png?enhanced';
 	import mobileHome from '../../../images/whattodoinsaltlake-screenshots/mobile-home.png?enhanced';
 	import { resolve } from '$app/paths';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 
 	const datePublished = '2026-09-24';
 
 	const description =
 		'What To Do In Salt Lake is a two-week agenda of concerts, markets, shows, and meetups around Salt Lake, built to answer one question fast.';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: 'Introducing What To Do In Salt Lake',
-			datePublished,
-			dateModified: datePublished,
-			description,
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': 'https://bootpackdigital.com/blog/introducing-whattodoinsaltlake'
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'Introducing What To Do In Salt Lake',
-					item: 'https://bootpackdigital.com/blog/introducing-whattodoinsaltlake'
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug: 'introducing-whattodoinsaltlake',
+		headline: 'Introducing What To Do In Salt Lake',
+		description,
+		datePublished,
+		image: '/og-blog-introducing-whattodoinsaltlake.jpg'
+	});
 </script>
 
 <Seo
@@ -262,7 +225,7 @@
 		<p>
 			We built it the same way we build for clients. If you need a content-heavy site that stays
 			current without a lot of manual work, that is what our
-			<a href="/services#web-development">web application development</a> work is for.
+			<a href="/services/web-development">web application development</a> work is for.
 		</p>
 	</div>
 </div>
