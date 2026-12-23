@@ -1,4 +1,5 @@
 import type { Picture } from 'vite-imagetools';
+import whenToBuildACustomToolThumbnail from '../../images/when-to-build-a-custom-tool.jpg?w=320;480;640;800;960;1200&enhanced';
 import appAfterLaunchCostsThumbnail from '../../images/app-after-launch-costs.jpg?w=320;480;640;800;960;1200&enhanced';
 import whatToDoInSaltLakeThumbnail from '../../images/whattodoinsaltlake-screenshots/homepage.png?w=320;480;640;800;960;1200&enhanced';
 import officeLunchThumbnail from '../../images/officelunch-screenshots/homepage-hero.png?w=320;480;640;800;960;1200&enhanced';
@@ -27,6 +28,14 @@ export const formatBlogPostDate = (publishedAt: BlogPost['publishedAt']) =>
 	blogPostDateFormatter.format(new Date(`${publishedAt}T00:00:00Z`));
 
 export const blogPosts = [
+	{
+		title: 'When to stop duct-taping spreadsheets and build a custom tool',
+		slug: 'when-to-build-a-custom-tool',
+		description:
+			'How to tell when spreadsheets, forms, and chat threads are slowing your team down, when to keep them, and how to scope a small custom tool that fits.',
+		publishedAt: '2026-12-22',
+		thumbnail: whenToBuildACustomToolThumbnail
+	},
 	{
 		title: 'What does a custom app cost after launch?',
 		slug: 'app-after-launch-costs',
