@@ -14,7 +14,7 @@
 	import mobileDemo from '../../../images/bookameetingtime-screenshots/mobile-demo.png?enhanced';
 
 	const headline = 'Introducing Book a Meeting Time';
-	const datePublished = '2026-12-29';
+	const datePublished = '2026-12-23';
 	const canonical = '/blog/introducing-book-a-meeting-time';
 	const articleUrl = `https://bootpackdigital.com${canonical}`;
 	const description =

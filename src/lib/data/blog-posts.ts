@@ -34,7 +34,7 @@ export const blogPosts = [
 		slug: 'introducing-book-a-meeting-time',
 		description:
 			'Book a Meeting Time gives you one booking link backed by your Google, Microsoft, and Apple calendars, with Zoom, Google Meet, or Teams built in.',
-		publishedAt: '2026-12-29',
+		publishedAt: '2026-12-23',
 		thumbnail: bookAMeetingTimeThumbnail
 	},
 	{
