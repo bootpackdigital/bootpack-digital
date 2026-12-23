@@ -2,11 +2,11 @@ import WasatchFabrication from '../../images/work/wasatch-fabrication.jpg?w=320;
 import HereKidsWin from '../../images/work/here-kids-win.jpg?w=320;480;640;800;960;1200&enhanced';
 import WasatchCovers from '../../images/work/wasatch-covers.jpg?w=320;480;640;800;960;1200&enhanced';
 import WhatToDoInSaltLake from '../../images/work/what-to-do-in-salt-lake.jpg?w=320;480;640;800;960;1200&enhanced';
-import WtdslMobileHome from '../../images/whattodoinsaltlake-screenshots/mobile-home.png?enhanced';
+import WtdslIosDiscover from '../../images/whattodoinsaltlake-screenshots/ios-discover.png?enhanced';
+import WtdslAndroidDiscover from '../../images/whattodoinsaltlake-screenshots/android-discover.png?enhanced';
+import WtdslAndroidEventDetail from '../../images/whattodoinsaltlake-screenshots/android-event-detail.png?enhanced';
 import WtdslTonight from '../../images/whattodoinsaltlake-screenshots/tonight.png?enhanced';
 import WtdslThisWeekend from '../../images/whattodoinsaltlake-screenshots/this-weekend.png?enhanced';
-import WtdslEvents from '../../images/whattodoinsaltlake-screenshots/events.png?enhanced';
-import WtdslEventDetail from '../../images/whattodoinsaltlake-screenshots/event-detail.png?enhanced';
 import AdminDashboard from '../../images/case-study/wasatch-fabrication/admin-dashboard.jpg?enhanced';
 import AdminQuote from '../../images/case-study/wasatch-fabrication/admin-quote.jpg?enhanced';
 import DashboardHome from '../../images/case-study/wasatch-fabrication/dashboard-home.jpg?enhanced';
@@ -293,28 +293,26 @@ export const caseStudies: CaseStudy[] = [
 		serviceSlugs: ['mobile-apps', 'product-design', 'web-development'],
 		features: [
 			{
-				title: 'Phone-first across iOS, Android, and web',
+				title: 'Native SwiftUI (iOS) & Jetpack Compose (Android)',
 				description:
-					'Designed for a quick scroll on a phone and shipped to the Apple App Store, Google Play, and the web from one shared product.',
+					'Built natively for both iPhone/iPad and Android phones/tablets, complete with Home Screen widgets and push notifications, backed by one shared mobile API.',
 				icon: 'lightning'
 			},
 			{
 				title: 'Automated ingestion plus human curation',
 				description:
-					'Pulls listings from around twenty Salt Lake venue and promoter calendars, backed by human review, saved lists, and shared calendar feeds.',
+					'Pulls listings from around twenty Salt Lake venue and promoter calendars, backed by human review, group plans, saved lists, and shared calendar feeds.',
 				icon: 'users'
 			}
 		],
 		sections: [
 			{
-				title: 'Built for your phone first, live on iOS and Android',
+				title: 'Native iOS and Android apps backed by one shared API',
 				content: [
 					'Salt Lake has plenty going on, but shows live on venue websites, markets live on Instagram, and half the good stuff turns up in a group text the day after it happened. We built What To Do In Salt Lake to put the next two weeks of concerts, markets, shows, and meetups on one calendar in start-time order.',
-					'Because most visits happen in line for coffee or on the couch on a weeknight, we designed for a phone screen first and shipped native apps to the App Store and Google Play alongside the web app. No carousels, no sponsored hero, and no sign-up wall.'
+					'Because most visits happen in line for coffee or on the couch on a weeknight, we built native SwiftUI (iOS) and Kotlin/Jetpack Compose (Android) apps alongside the web app, complete with WidgetKit and Jetpack Glance Home Screen widgets. Both apps talk to one shared /api/mobile/v1 backend that mirrors the website, keeping permissions, validation, and data in sync.'
 				],
-				image: WtdslMobileHome,
-				imageNarrow: true,
-				imageAlt: 'What To Do In Salt Lake mobile app agenda view on a phone'
+				images: [WtdslIosDiscover, WtdslAndroidDiscover]
 			},
 			{
 				title: 'Tonight, tomorrow, and this weekend at a glance',
@@ -325,12 +323,15 @@ export const caseStudies: CaseStudy[] = [
 				images: [WtdslTonight, WtdslThisWeekend]
 			},
 			{
-				title: 'Automated calendar feeds, saved lists, and community suggestions',
+				title: 'Automated calendar feeds, group plans, and saved lists',
 				content: [
 					'To keep the calendar complete without constant manual entry, we pull listings automatically from around twenty Salt Lake venue and promoter calendars, including The Urban Lounge, The State Room, Red Butte Garden, Brighton, Hogle Zoo, and the Salt Lake arts calendar. People handle the rest: reviewing listings, fixing times and venues, and approving community submissions.',
-					'Event pages include add-to-calendar, share, and save actions. Signed-in users can group favorites into named lists, share lists with a partner or friends, and subscribe to a live calendar feed.'
+					'Event pages include add-to-calendar, share, save, and group planning actions. Signed-in users can plan outings with friends, group favorites into named lists, share lists, and subscribe to a live calendar feed.'
 				],
-				images: [WtdslEvents, WtdslEventDetail]
+				image: WtdslAndroidEventDetail,
+				imageNarrow: true,
+				imageAlt:
+					'What To Do In Salt Lake Android event detail screen with Plan with friends action'
 			}
 		],
 		relatedBlogPost: {
