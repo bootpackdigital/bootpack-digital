@@ -1,21 +1,40 @@
+export type ServiceSlug =
+	| 'product-design'
+	| 'web-development'
+	| 'custom-software'
+	| 'mobile-apps'
+	| 'seo';
+
 export type Service = {
 	id: string;
+	slug: ServiceSlug;
 	eyebrow: string;
 	title: string;
 	shortTitle: string;
+	seoTitle: string;
+	seoDescription: string;
+	heroHeadline: string;
 	summary: string;
 	shortSummary: string;
 	deliverables: string[];
+	idealFor: string[];
 	tags: string[];
+	faqs: { question: string; answer: string }[];
+	relatedCaseStudySlugs: string[];
 	path: string;
 };
 
 export const services: Service[] = [
 	{
 		id: 'design',
+		slug: 'product-design',
 		eyebrow: 'Design',
 		title: 'Product and interface design',
 		shortTitle: 'Design',
+		seoTitle: 'Product & UI Design Studio in Utah | Bootpack Digital',
+		seoDescription:
+			'Product and interface design in Salt Lake City, Utah. User flows, clickable prototypes, design systems, and WCAG 2.2 AA interfaces built for real teams.',
+		heroHeadline: 'Product and interface design that developers can actually build',
 		summary:
 			"Design that earns its keep. We map what your customers are trying to do, sketch the screens that get them there, and hand off a system your developers can build without guessing. If you already have a brand, we work inside it. If you don't, we'll help you land on one.",
 		shortSummary:
@@ -27,33 +46,135 @@ export const services: Service[] = [
 			'Reusable design systems and component libraries',
 			'Accessibility review against WCAG 2.2 AA'
 		],
+		idealFor: [
+			'Teams preparing to build a new web app, mobile app, or customer portal who want to validate the workflow before writing code',
+			'Growing businesses whose current site or product feels pieced together and needs a coherent design system',
+			'Engineering teams that want clear Figma specs, edge states, and accessible components instead of static mockups'
+		],
 		tags: ['Figma', 'Design systems', 'Prototyping', 'Accessibility'],
+		faqs: [
+			{
+				question: 'Can you design our product even if our own team builds it?',
+				answer:
+					'Yes. We regularly partner with internal engineering teams and hand over organized Figma files, component libraries, and interactive prototypes with clear states and responsive rules.'
+			},
+			{
+				question: 'How do you handle accessibility in design?',
+				answer:
+					'We target WCAG 2.2 AA from the first wireframe: color contrast, readable type scales, keyboard focus states, form labels, and clear visual hierarchy are built into the system rather than patched on after launch.'
+			},
+			{
+				question: 'What if we already have brand guidelines?',
+				answer:
+					"We work inside your existing brand and extend it into digital patterns that hold up across screens. If you're starting from scratch, we'll establish a practical visual direction alongside the interface."
+			}
+		],
+		relatedCaseStudySlugs: ['energy-safe-kids', 'here-kids-win'],
 		path: 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z'
 	},
 	{
 		id: 'web-development',
+		slug: 'web-development',
 		eyebrow: 'Web',
 		title: 'Web design and development',
 		shortTitle: 'Web development',
+		seoTitle: 'Web Design & Development in Utah | Bootpack Digital',
+		seoDescription:
+			'Fast, accessible web design and development in Salt Lake City, Utah. Marketing sites, CMS builds, and modern web platforms engineered to convert.',
+		heroHeadline: 'Fast, accessible websites built to pull their weight',
 		summary:
-			'Marketing sites, ecommerce, and custom web applications. We build fast, accessible sites on modern frameworks, wire them into the tools your team already uses, and hand you a CMS your marketing people can actually run without calling a developer every week.',
-		shortSummary:
-			'Marketing sites, ecommerce, and custom web applications built on modern frameworks.',
+			'Marketing sites, ecommerce, and multi-site web platforms. We build fast, accessible sites on modern frameworks, wire them into the tools your team already uses, and hand you a CMS your marketing people can actually run without calling a developer every week.',
+		shortSummary: 'Fast marketing sites, CMS platforms, and modern rebuilds engineered to convert.',
 		deliverables: [
-			'Marketing websites and landing pages',
-			'Custom web applications and internal tools',
+			'Marketing websites and campaign landing pages',
+			'WordPress-to-modern-stack performance rebuilds',
 			'Headless CMS setup and content modeling',
-			'API work, integrations, and data migrations',
+			'API integrations, forms, and analytics wiring',
 			'Hosting, CI/CD, and ongoing maintenance'
 		],
-		tags: ['SvelteKit', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Postgres'],
+		idealFor: [
+			'Businesses stuck on a slow WordPress or legacy site that is costing them leads and search rankings',
+			'Marketing teams that need a clean, flexible CMS they can update themselves without breaking layouts',
+			'Organizations launching high-visibility campaigns or managing multiple branded websites from one platform'
+		],
+		tags: ['SvelteKit', 'Next.js', 'TypeScript', 'Tailwind CSS', 'CMS'],
+		faqs: [
+			{
+				question: 'Why move off WordPress or a template builder?',
+				answer:
+					'Slow page loads, fragile plugins, and clunky editing workflows quietly drag down conversion rates. Modern frameworks deliver near-instant page loads, stronger security, and a cleaner editing experience tailored to your content.'
+			},
+			{
+				question: 'Will our team be able to edit content without a developer?',
+				answer:
+					'Yes. We model your pages and repeatable content in a CMS that fits your workflow so your team can publish updates, landing pages, and media without touching code.'
+			},
+			{
+				question: 'Do you handle hosting and updates after launch?',
+				answer:
+					'We do. We set up reliable hosting, automated deploys, monitoring, and ongoing support so your site stays fast and dependable long after launch day.'
+			}
+		],
+		relatedCaseStudySlugs: ['wasatch-covers', 'here-kids-win'],
 		path: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
 	},
 	{
+		id: 'custom-software',
+		slug: 'custom-software',
+		eyebrow: 'Software',
+		title: 'Custom web applications & internal tools',
+		shortTitle: 'Custom software',
+		seoTitle: 'Custom Software Development in Utah | Bootpack Digital',
+		seoDescription:
+			'Custom web applications and internal tools built in Salt Lake City, Utah. Replace spreadsheets and inboxes with client portals, Stripe billing, and APIs.',
+		heroHeadline: 'Custom web applications built around how your team actually works',
+		summary:
+			'When off-the-shelf software forces your team into workarounds, spreadsheets, and endless email threads, we build the exact tool you need. From customer portals and quoting workflows to Stripe billing and third-party API integrations, we ship dependable software in short, visible cycles.',
+		shortSummary:
+			'Client portals, internal tools, Stripe billing, and API workflows that replace spreadsheets.',
+		deliverables: [
+			'Customer portals, quoting tools, and admin dashboards',
+			'Database architecture, APIs, and role-based permissions',
+			'Stripe billing, invoicing, and payment workflows',
+			'Third-party integrations and legacy data migrations',
+			'Automated testing, deployment, and long-term support'
+		],
+		idealFor: [
+			'Operations teams running quotes, jobs, invoices, or client files out of spreadsheets and shared inboxes',
+			'Service businesses that want a branded portal where customers can submit requests, track status, and pay online',
+			'Founders turning a proven internal workflow or industry idea into a focused SaaS product'
+		],
+		tags: ['TypeScript', 'Postgres', 'Stripe', 'APIs', 'Portals'],
+		faqs: [
+			{
+				question: 'How fast can we get a first working version in front of our team?',
+				answer:
+					'We focus on the core workflow first and ship working software to a staging link early—often within the first couple of weeks—so your team can click through real screens and steer priorities based on actual use.'
+			},
+			{
+				question: 'How do we know whether to build custom software or buy off-the-shelf?',
+				answer:
+					"We'll tell you straight. If an existing tool solves 90% of your problem cleanly, we'll recommend it. Custom software makes sense when your workflow is your competitive edge or when duct-taping three tools together is costing hours every week."
+			},
+			{
+				question: 'Do we own the code and data?',
+				answer:
+					'Yes. Everything we build for you lives in your repositories and infrastructure with clean, standard TypeScript and SQL—no proprietary lock-in.'
+			}
+		],
+		relatedCaseStudySlugs: ['wasatch-fabrication', 'energy-safe-kids'],
+		path: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'
+	},
+	{
 		id: 'mobile-apps',
+		slug: 'mobile-apps',
 		eyebrow: 'Mobile',
 		title: 'Mobile app design and development',
 		shortTitle: 'Mobile apps',
+		seoTitle: 'Mobile App Development in Utah | Bootpack Digital',
+		seoDescription:
+			'iOS and Android mobile app development in Salt Lake City, Utah. One shared React Native codebase, native device features, and full App Store submission.',
+		heroHeadline: 'iOS and Android apps shipped from one shared codebase',
 		summary:
 			'iOS and Android apps that feel native on both platforms. We design for the phone first, build on a shared codebase so you are not paying twice for the same feature, and walk the release through App Store and Play Store review with you.',
 		shortSummary:
@@ -65,14 +186,42 @@ export const services: Service[] = [
 			'App Store and Google Play submission and review',
 			'Over the air updates and crash monitoring'
 		],
+		idealFor: [
+			'Teams launching a consumer or companion mobile app that needs to ship on both iOS and Android without doubling the budget',
+			'Businesses with field teams or customers who need fast mobile access, push notifications, or offline capability',
+			'Product owners who want one partner to handle UX, API backend, and App Store / Google Play approval'
+		],
 		tags: ['React Native', 'Expo', 'App Store', 'Google Play'],
+		faqs: [
+			{
+				question: 'Do we need separate iOS and Android teams?',
+				answer:
+					'No. We build with React Native and Expo so both platforms share one codebase, cutting build and maintenance costs while still supporting native navigation, camera, location, and push notifications.'
+			},
+			{
+				question: 'Do you handle App Store and Google Play submissions?',
+				answer:
+					'Yes. We set up your developer accounts, signing certificates, store metadata, screenshots, and review responses, and we stay on top of Apple and Google policy updates after launch.'
+			},
+			{
+				question: 'Can you also build the web dashboard and backend API?',
+				answer:
+					'Yes. Most mobile apps need an admin panel, database, and API behind them. We build the full stack together so the mobile app and backend stay in sync.'
+			}
+		],
+		relatedCaseStudySlugs: ['wasatch-fabrication', 'energy-safe-kids'],
 		path: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'
 	},
 	{
 		id: 'seo',
+		slug: 'seo',
 		eyebrow: 'SEO',
 		title: 'Search engine optimization',
 		shortTitle: 'SEO',
+		seoTitle: 'Technical SEO Services in Utah | Bootpack Digital',
+		seoDescription:
+			'Technical SEO and Core Web Vitals optimization in Salt Lake City, Utah. Clean markup, structured data, site speed, and local SEO built to grow traffic.',
+		heroHeadline: 'Technical SEO and site speed built in from the ground up',
 		summary:
 			'SEO is not something we bolt on at the end. Clean markup, fast pages, sensible URLs, and real structured data go into every site we build. When you need more than the foundation, we run the audit, fix what is broken, and track what the changes actually did to your traffic.',
 		shortSummary:
@@ -84,7 +233,30 @@ export const services: Service[] = [
 			'On page optimization and information architecture',
 			'Local SEO, Google Business Profile, and analytics setup'
 		],
+		idealFor: [
+			'Businesses with a good offering whose website is invisible in local or national search results',
+			'Teams planning a redesign or domain migration who want to protect and grow existing rankings',
+			'Site owners seeing slow Core Web Vitals, crawl errors, or thin service pages that fail to convert organic visitors'
+		],
 		tags: ['Technical SEO', 'Core Web Vitals', 'Schema.org', 'Local SEO'],
+		faqs: [
+			{
+				question: 'How is technical SEO different from buying blog posts?',
+				answer:
+					'Content cannot rank well on a slow, poorly structured site. We fix the underlying engineering—page speed, semantic HTML, internal linking, canonicals, sitemaps, and Schema.org markup—so search engines and visitors both get a fast, clear experience.'
+			},
+			{
+				question: 'Can you audit and fix our existing website without a full rebuild?',
+				answer:
+					'Yes. We start by measuring what is actually holding your site back, prioritize the highest-impact fixes, and implement them directly in your codebase when possible.'
+			},
+			{
+				question: 'How do you measure whether SEO work is paying off?',
+				answer:
+					'We track real business outcomes alongside search metrics: Search Console impressions and clicks for commercial keywords, Core Web Vitals scores, and inquiries generated from organic pages.'
+			}
+		],
+		relatedCaseStudySlugs: ['wasatch-covers', 'energy-safe-kids'],
 		path: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'
 	}
 ];

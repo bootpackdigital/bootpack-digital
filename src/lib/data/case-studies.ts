@@ -1,4 +1,6 @@
 import WasatchFabrication from '../../images/work/wasatch-fabrication.jpg?w=320;480;640;800;960;1200;1440&enhanced';
+import HereKidsWin from '../../images/work/here-kids-win.jpg?w=320;480;640;800;960;1200&enhanced';
+import WasatchCovers from '../../images/work/wasatch-covers.jpg?w=320;480;640;800;960;1200&enhanced';
 import AdminDashboard from '../../images/case-study/wasatch-fabrication/admin-dashboard.jpg?enhanced';
 import AdminQuote from '../../images/case-study/wasatch-fabrication/admin-quote.jpg?enhanced';
 import DashboardHome from '../../images/case-study/wasatch-fabrication/dashboard-home.jpg?enhanced';
@@ -17,6 +19,7 @@ import RockyMountainPowerAbout from '../../images/case-study/energysafekids/rmp-
 import EnergySafeLeadersHome from '../../images/case-study/energysafekids/esl-home.jpg?enhanced';
 import EnergySafeLeadersStudentResources from '../../images/case-study/energysafekids/esl-student-resources.jpg?enhanced';
 import type { Picture } from 'vite-imagetools';
+import type { ServiceSlug } from './services.js';
 
 export interface CaseStudy {
 	slug: string;
@@ -24,6 +27,11 @@ export interface CaseStudy {
 	description: string;
 	image: Picture;
 	link: string;
+	metrics?: {
+		value: string;
+		label: string;
+	}[];
+	serviceSlugs?: ServiceSlug[];
 	features: {
 		title: string;
 		description: string;
@@ -57,6 +65,12 @@ export const caseStudies: CaseStudy[] = [
 			'We built one platform that lets the National Energy Foundation manage more than 30 educational sites for utility partners without maintaining each site separately.',
 		image: EnergySafeKidsHome,
 		link: 'https://energysafekids.org',
+		metrics: [
+			{ value: '30+', label: 'Utility partner sites' },
+			{ value: '4 wks → 1 hr', label: 'New partner launch time' },
+			{ value: '1', label: 'Shared CMS platform' }
+		],
+		serviceSlugs: ['product-design', 'web-development', 'custom-software'],
 		features: [
 			{
 				title: 'One platform, more than 30 sites',
@@ -105,6 +119,12 @@ export const caseStudies: CaseStudy[] = [
 			"In under six weeks, we turned Wasatch Fabrication's idea into a custom platform for quotes, invoices, payments, job updates, and customer communication.",
 		image: WasatchFabrication,
 		link: 'https://wasatchfabrication.com',
+		metrics: [
+			{ value: '< 6 weeks', label: 'From idea to launch' },
+			{ value: '100%', label: 'Online quotes & Stripe billing' },
+			{ value: 'Daily', label: 'Iteration & shipping cadence' }
+		],
+		serviceSlugs: ['product-design', 'web-development', 'custom-software'],
 		features: [
 			{
 				title: 'Launched in under six weeks',
@@ -163,5 +183,93 @@ export const caseStudies: CaseStudy[] = [
 			description:
 				'How we build working prototypes in isolated sandboxes so clients can test an idea and learn from it before committing to a full build.'
 		}
+	},
+	{
+		slug: 'here-kids-win',
+		title: "Primary Children's Hospital — Here Kids Win",
+		description:
+			'Partnering with the design team at Faktory, we built an interactive campaign website showcasing patient stories for Primary Children’s Hospital, seen by hundreds of thousands.',
+		image: HereKidsWin,
+		link: 'https://herekidswin.com/',
+		metrics: [
+			{ value: '100,000s', label: 'Visitors reached' },
+			{ value: 'Faktory', label: 'Design agency partner' },
+			{ value: 'Interactive', label: 'Patient story experience' }
+		],
+		serviceSlugs: ['web-development', 'product-design'],
+		features: [
+			{
+				title: 'Interactive patient story showcase',
+				description:
+					'Built to highlight submitted patient stories in a warm, engaging format that invites visitors to explore and share.',
+				icon: 'users'
+			},
+			{
+				title: 'Engineered for high-visibility campaign traffic',
+				description:
+					'Fast loading and responsive across phones and desktops so hundreds of thousands of visitors can browse smoothly.',
+				icon: 'lightning'
+			}
+		],
+		sections: [
+			{
+				title: 'Bringing patient stories to life online',
+				content: [
+					'When Primary Children’s Hospital launched the "Here Kids Win" campaign, they needed more than a static campaign page. They wanted an interactive website where visitors could explore submitted patient stories and feel the impact of the hospital’s work.',
+					'We partnered directly with the design team at Faktory to translate their creative direction into a responsive, interactive web experience that holds up on every screen size.'
+				]
+			},
+			{
+				title: 'Built to perform under campaign scale',
+				content: [
+					'Public awareness campaigns send large waves of traffic from social media, TV, and mobile devices. Every interaction and media asset needed to load quickly without getting in the way of the stories.',
+					'The finished experience was seen by hundreds of thousands of visitors and gave Primary Children’s Hospital a memorable digital home for the campaign.'
+				]
+			}
+		]
+	},
+	{
+		slug: 'wasatch-covers',
+		title: 'Wasatch Covers',
+		description:
+			'We rebuilt Wasatch Covers from a sluggish WordPress site onto a modern web stack, making page loads feel instant and dramatically improving customer conversion rates.',
+		image: WasatchCovers,
+		link: 'https://wasatchcovers.com/',
+		metrics: [
+			{ value: 'WordPress → Modern', label: 'Full stack rebuild' },
+			{ value: 'Instant', label: 'Page load experience' },
+			{ value: 'Dramatically up', label: 'Conversion rates' }
+		],
+		serviceSlugs: ['web-development', 'seo'],
+		features: [
+			{
+				title: 'Modern performance rebuild',
+				description:
+					'Replaced a slow WordPress site with a modern front-end architecture so pages load in a snap on mobile and desktop.',
+				icon: 'lightning'
+			},
+			{
+				title: 'Frictionless path to inquiry',
+				description:
+					'Removing multi-second page waits kept shoppers engaged and dramatically lifted customer conversion rates.',
+				icon: 'users'
+			}
+		],
+		sections: [
+			{
+				title: 'Leaving WordPress performance bottlenecks behind',
+				content: [
+					'Wasatch Covers was tired of their WordPress site’s sluggish performance. Potential customers were waiting seconds for a single page to load, creating unnecessary friction before they ever reached out for a quote.',
+					'We rebuilt the site from the ground up using modern web technologies, cutting out bloated plugins and slow server round-trips so every page loads in a snap.'
+				]
+			},
+			{
+				title: 'Faster pages, stronger conversions',
+				content: [
+					'Speed is not just a technical score—it directly shapes whether a visitor stays long enough to become a customer. Once customers stopped waiting seconds for pages to load, engagement improved across the site.',
+					'With the modern rebuild live, conversion rates went dramatically up and Wasatch Covers gained a fast, reliable foundation built for long-term growth.'
+				]
+			}
+		]
 	}
 ];
