@@ -66,7 +66,7 @@
 		'@type': 'CollectionPage',
 		name: 'Services',
 		description:
-			'Design, web development, mobile app development, and SEO services from Bootpack Digital in Salt Lake City, Utah.',
+			'Design, web development, custom software, mobile app development, and SEO services from Bootpack Digital in Salt Lake City, Utah.',
 		url: 'https://bootpackdigital.com/services',
 		mainEntity: {
 			'@type': 'ItemList',
@@ -77,7 +77,7 @@
 					'@type': 'Service',
 					name: service.title,
 					description: service.summary,
-					url: `https://bootpackdigital.com/services#${service.id}`,
+					url: `https://bootpackdigital.com/services/${service.slug}`,
 					areaServed: 'United States',
 					provider: { '@id': 'https://bootpackdigital.com/#organization' }
 				}
@@ -123,14 +123,14 @@
 		</div>
 
 		<nav aria-label="Services" class="mt-12 md:mt-16">
-			<ol class="grid border-t border-blue-200 sm:grid-cols-2 lg:grid-cols-4">
+			<ol class="grid border-t border-blue-200 sm:grid-cols-2 lg:grid-cols-5">
 				{#each services as service, i (service.id)}
 					<li
 						class="border-b border-blue-200 sm:odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
 					>
 						<a
-							class="group flex flex-col h-full py-6 transition-colors sm:px-6 hover:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-600 lg:py-8"
-							href="#{service.id}"
+							class="group flex flex-col h-full py-6 transition-colors sm:px-5 hover:bg-blue-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-600 lg:py-8"
+							href={resolve('/services/[slug]', { slug: service.slug })}
 						>
 							<div class="flex justify-between items-center">
 								<span class="text-sm font-bold tracking-[0.16em] text-orange-700 tabular-nums">
@@ -155,8 +155,8 @@
 							<span
 								class="inline-flex items-center pt-5 mt-auto text-sm font-semibold text-blue-700 group-hover:text-blue-500"
 							>
-								What's included
-								<LinkArrow class="ml-1.5 rotate-90 transition-transform group-hover:translate-y-0.5" />
+								Learn more
+								<LinkArrow class="ml-1.5 transition-transform group-hover:translate-x-0.5" />
 							</span>
 						</a>
 					</li>
@@ -248,13 +248,23 @@
 					{/each}
 				</ul>
 
-				<a
-					class="inline-flex items-center mt-8 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
-					href={resolve('contact')}
-				>
-					Get a quote for this<span class="sr-only"> service: {service.title}</span>
-					<LinkArrow class="ml-2" />
-				</a>
+				<div class="flex flex-wrap gap-x-8 gap-y-4 items-center mt-8">
+					<a
+						class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+						href={resolve('/services/[slug]', { slug: service.slug })}
+					>
+						Explore {service.shortTitle.toLowerCase()} details
+						<LinkArrow class="ml-2" />
+					</a>
+
+					<a
+						class="inline-flex items-center font-semibold text-navy-700 underline decoration-navy-300 underline-offset-4 hover:text-navy-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+						href={resolve('contact')}
+					>
+						Get a quote for this<span class="sr-only"> service: {service.title}</span>
+						<LinkArrow class="ml-2" />
+					</a>
+				</div>
 			</div>
 		</div>
 	</section>

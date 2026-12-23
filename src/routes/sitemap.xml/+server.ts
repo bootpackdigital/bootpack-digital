@@ -1,5 +1,6 @@
 import { caseStudies } from '#lib/data/case-studies.js';
 import { blogPosts } from '#lib/data/blog-posts.js';
+import { services } from '#lib/data/services.js';
 
 type SitemapRoute = {
 	route: string;
@@ -28,6 +29,10 @@ const routes: SitemapRoute[] = [
 		route: '/services',
 		priority: 0.8
 	},
+	...services.map((service) => ({
+		route: `/services/${service.slug}`,
+		priority: 0.8
+	})),
 	{
 		route: '/work',
 		priority: 0.5
