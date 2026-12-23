@@ -4,6 +4,7 @@
 	import ContactForm from '../../components/contact-form.svelte';
 	import ContentPageHero from '../../components/content-page-hero.svelte';
 	import Seo from '../../components/seo.svelte';
+	import { trackEvent } from '#lib/analytics.js';
 </script>
 
 <Seo
@@ -76,6 +77,7 @@
 					<a
 						class="inline-flex gap-2 items-center py-3 px-5 mt-6 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
 						href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website"
+						onclick={() => trackEvent('book_call_clicked', { source: 'contact_page' })}
 						rel="noopener noreferrer"
 						target="_blank"
 					>

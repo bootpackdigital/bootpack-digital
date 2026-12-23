@@ -24,6 +24,7 @@ declare module '*&enhanced' {
 }
 
 interface Window {
+	dataLayer?: Record<string, unknown>[];
 	turnstile?: {
 		reset: (widgetId?: string) => void;
 		render: (container: string | HTMLElement, options: Record<string, unknown>) => string;

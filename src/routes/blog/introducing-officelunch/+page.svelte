@@ -17,55 +17,18 @@
 	import settings from '../../../images/officelunch-screenshots/settings.png?enhanced';
 	import apiTokens from '../../../images/officelunch-screenshots/api-tokens.png?enhanced';
 	import { resolve } from '$app/paths';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 
 	const datePublished = '2026-05-02';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: 'Introducing Office Lunch App',
-			datePublished,
-			dateModified: datePublished,
-			description:
-				'Office Lunch App replaces lunch-day chat threads with one place to opt in, vote on restaurants, save orders, and automate recurring choices.',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': 'https://bootpackdigital.com/blog/introducing-officelunch'
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'Introducing Office Lunch App',
-					item: 'https://bootpackdigital.com/blog/introducing-officelunch'
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug: 'introducing-officelunch',
+		headline: 'Introducing Office Lunch App',
+		description:
+			'Office Lunch App replaces lunch-day chat threads with one place to opt in, vote on restaurants, save orders, and automate recurring choices.',
+		datePublished,
+		image: '/og-blog-introducing-officelunch.jpg'
+	});
 </script>
 
 <Seo

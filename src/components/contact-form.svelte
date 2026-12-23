@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PUBLIC_TEST_CONTACT_FORM } from '$app/env/public';
+  import { trackEvent } from '#lib/analytics.js';
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
@@ -16,6 +17,7 @@
 
     if (PUBLIC_TEST_CONTACT_FORM === "true") {
       submitted = true;
+      trackEvent("contact_form_submitted");
       return;
     }
 
@@ -53,17 +55,20 @@
 
       if (response.ok) {
         submitted = true;
+        trackEvent("contact_form_submitted");
       } else {
         const data = await response.json().catch(() => ({}));
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
+        trackEvent("contact_form_error", { reason: "api_error", status: response.status });
         turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage =
         "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
+      trackEvent("contact_form_error", { reason: "network_error" });
       turnstile?.reset();
     } finally {
       isSubmitting = false;

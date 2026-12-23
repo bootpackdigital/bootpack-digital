@@ -273,6 +273,16 @@
   });
 </script>
 
+<svelte:head>
+  <link
+    rel="preload"
+    href="/images/blue-topo.svg"
+    as="image"
+    type="image/svg+xml"
+    fetchpriority="high"
+  />
+</svelte:head>
+
 <div
   bind:this={host}
   class="overflow-hidden absolute inset-0"

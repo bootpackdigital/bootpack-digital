@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PUBLIC_TEST_CONTACT_FORM } from '$app/env/public';
+  import { trackEvent } from '#lib/analytics.js';
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
@@ -28,6 +29,7 @@
 
     if (PUBLIC_TEST_CONTACT_FORM === "true") {
       submitted = true;
+      trackEvent("free_website_applied");
       return;
     }
 
@@ -69,6 +71,7 @@
 
       if (response.ok) {
         submitted = true;
+        trackEvent("free_website_applied");
       } else {
         const data = await response.json().catch(() => ({}));
         errorMessage =

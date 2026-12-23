@@ -3,64 +3,26 @@
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 	import thumbnail from '../../../images/ai-builder-to-production.jpg?w=480;800;1200;1600&enhanced';
 	import candidateDetails from '../../../images/joblisting-app-screenshots/submission-details-overview.jpg?w=480;800&enhanced';
 	import feedbackWorkflow from '../../../images/easycustomerfeedback-screenshots/submission-detail.jpg?w=480;800;1200&enhanced';
 	import lunchOrders from '../../../images/officelunch-screenshots/order-management.png?w=480;800;1200&enhanced';
 
+	const slug = 'ai-builder-to-production';
 	const headline = 'From Lovable to a production app you can trust';
 	const description =
 		'Move your Lovable, Bolt.new, Replit, v0, or Base44 app toward production with practical checks for security, reliability, and scale.';
 	const datePublished = '2026-10-07';
-	const canonical = '/blog/ai-builder-to-production';
-	const articleUrl = `https://bootpackdigital.com${canonical}`;
+	const canonical = `/blog/${slug}`;
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline,
-			datePublished,
-			dateModified: datePublished,
-			description,
-			image: 'https://bootpackdigital.com/og-blog-ai-builder-to-production.jpg',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': articleUrl
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: headline,
-					item: articleUrl
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug,
+		headline,
+		description,
+		datePublished,
+		image: `/og-blog-${slug}.jpg`
+	});
 </script>
 
 <Seo

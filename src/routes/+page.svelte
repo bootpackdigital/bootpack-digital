@@ -6,18 +6,22 @@
 	import Seo from '../components/seo.svelte';
 	import TopoHeroBg from '../components/topo-hero-bg.svelte';
 	import WhatMakesUsDifferent from '../components/what-makes-us-different.svelte';
+	import { buildWebSiteJsonLd } from '#lib/seo/schema.js';
 
 	const facts = [
 		{ value: 'Web, apps & software', label: 'What we build' },
 		{ value: 'Founder-led', label: "Who you'll work with" },
 		{ value: '1 business day', label: 'Typical reply time' }
 	];
+
+	const webSiteJsonLd = buildWebSiteJsonLd();
 </script>
 
 <Seo
 	title="Custom web and app developer in Utah | Bootpack Digital"
-	description="We develop websites, mobile apps, and web software to turn your ideas into reality, delivering quality solutions essential for business success."
+	description="Salt Lake City web and app development studio with 20+ years of experience building custom websites, mobile apps, and web software that just works."
 	canonical="/"
+	jsonLd={webSiteJsonLd}
 />
 
 <section class="overflow-hidden relative bg-blue-50">

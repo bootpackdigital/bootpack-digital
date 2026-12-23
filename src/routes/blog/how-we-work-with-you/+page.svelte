@@ -2,55 +2,18 @@
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 	import thumbnail from '../../../images/how-we-work-with-you.jpg?enhanced';
 	const datePublished = '2026-02-04';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: 'How we work with you on projects',
-			datePublished,
-			dateModified: datePublished,
-			description:
-				'How we start projects, keep decisions in Basecamp, use focused weekly calls, and solve problems in writing before scheduling another meeting.',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': 'https://bootpackdigital.com/blog/how-we-work-with-you'
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'How we work with you on projects',
-					item: 'https://bootpackdigital.com/blog/how-we-work-with-you'
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug: 'how-we-work-with-you',
+		headline: 'How we work with you on projects',
+		description:
+			'How we start projects, keep decisions in Basecamp, use focused weekly calls, and solve problems in writing before scheduling another meeting.',
+		datePublished,
+		image: '/og-blog-how-we-work-with-you.jpg'
+	});
 </script>
 
 <Seo
