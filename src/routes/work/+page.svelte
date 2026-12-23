@@ -115,6 +115,7 @@
 			appStore: 'https://apps.apple.com/app/what-to-do-in-salt-lake/id6835025601',
 			playStore: 'https://play.google.com/store/apps/details?id=com.bootpackdigital.whattodoinsaltlake',
 			poster: WhatToDoInSaltLake,
+			caseStudyLink: resolve('/case-studies/[slug]', { slug: 'what-to-do-in-salt-lake' }),
 			categories: ['Mobile Apps', 'Our Products'],
 			lazy: false
 		},

@@ -1,6 +1,12 @@
 import WasatchFabrication from '../../images/work/wasatch-fabrication.jpg?w=320;480;640;800;960;1200;1440&enhanced';
 import HereKidsWin from '../../images/work/here-kids-win.jpg?w=320;480;640;800;960;1200&enhanced';
 import WasatchCovers from '../../images/work/wasatch-covers.jpg?w=320;480;640;800;960;1200&enhanced';
+import WhatToDoInSaltLake from '../../images/work/what-to-do-in-salt-lake.jpg?w=320;480;640;800;960;1200&enhanced';
+import WtdslMobileHome from '../../images/whattodoinsaltlake-screenshots/mobile-home.png?enhanced';
+import WtdslTonight from '../../images/whattodoinsaltlake-screenshots/tonight.png?enhanced';
+import WtdslThisWeekend from '../../images/whattodoinsaltlake-screenshots/this-weekend.png?enhanced';
+import WtdslEvents from '../../images/whattodoinsaltlake-screenshots/events.png?enhanced';
+import WtdslEventDetail from '../../images/whattodoinsaltlake-screenshots/event-detail.png?enhanced';
 import AdminDashboard from '../../images/case-study/wasatch-fabrication/admin-dashboard.jpg?enhanced';
 import AdminQuote from '../../images/case-study/wasatch-fabrication/admin-quote.jpg?enhanced';
 import DashboardHome from '../../images/case-study/wasatch-fabrication/dashboard-home.jpg?enhanced';
@@ -29,6 +35,8 @@ export interface CaseStudy {
 	seoDescription?: string;
 	image: Picture;
 	link: string;
+	appStore?: string;
+	playStore?: string;
 	metrics?: {
 		value: string;
 		label: string;
@@ -44,6 +52,7 @@ export interface CaseStudy {
 		title: string;
 		content: string[]; // Array of paragraphs
 		image?: Picture;
+		imageNarrow?: boolean;
 		images?: Picture[];
 		imageAlt?: string;
 	}[];
@@ -264,5 +273,71 @@ export const caseStudies: CaseStudy[] = [
 				]
 			}
 		]
+	},
+	{
+		slug: 'what-to-do-in-salt-lake',
+		title: 'What To Do In Salt Lake',
+		seoTitle: 'What To Do In Salt Lake App | Bootpack Digital',
+		description:
+			'A mobile-first Salt Lake City events app shipped on iOS, Android, and the web, combining automated venue calendar feeds with human curation.',
+		image: WhatToDoInSaltLake,
+		link: 'https://whattodoinsaltlake.com/',
+		appStore: 'https://apps.apple.com/app/what-to-do-in-salt-lake/id6835025601',
+		playStore:
+			'https://play.google.com/store/apps/details?id=com.bootpackdigital.whattodoinsaltlake',
+		metrics: [
+			{ value: 'iOS, Android & Web', label: 'Shipped across 3 platforms' },
+			{ value: '1,500+', label: 'Upcoming event listings' },
+			{ value: '~20 feeds', label: 'Automated venue calendars' }
+		],
+		serviceSlugs: ['mobile-apps', 'product-design', 'web-development'],
+		features: [
+			{
+				title: 'Phone-first across iOS, Android, and web',
+				description:
+					'Designed for a quick scroll on a phone and shipped to the Apple App Store, Google Play, and the web from one shared product.',
+				icon: 'lightning'
+			},
+			{
+				title: 'Automated ingestion plus human curation',
+				description:
+					'Pulls listings from around twenty Salt Lake venue and promoter calendars, backed by human review, saved lists, and shared calendar feeds.',
+				icon: 'users'
+			}
+		],
+		sections: [
+			{
+				title: 'Built for your phone first, live on iOS and Android',
+				content: [
+					'Salt Lake has plenty going on, but shows live on venue websites, markets live on Instagram, and half the good stuff turns up in a group text the day after it happened. We built What To Do In Salt Lake to put the next two weeks of concerts, markets, shows, and meetups on one calendar in start-time order.',
+					'Because most visits happen in line for coffee or on the couch on a weeknight, we designed for a phone screen first and shipped native apps to the App Store and Google Play alongside the web app. No carousels, no sponsored hero, and no sign-up wall.'
+				],
+				image: WtdslMobileHome,
+				imageNarrow: true,
+				imageAlt: 'What To Do In Salt Lake mobile app agenda view on a phone'
+			},
+			{
+				title: 'Tonight, tomorrow, and this weekend at a glance',
+				content: [
+					'Most people open the app with one of three questions in mind, so each one has its own dedicated view. Tonight shows only what you can still get to, automatically dropping events that have already wrapped up. Tomorrow gives a quick look ahead, and This Weekend groups Friday through Sunday by day.',
+					'For planning further out, the full calendar holds more than 1,500 upcoming listings with search by title, venue, or description, category and date filters, list/agenda/calendar views, and dedicated pages for venues and organizers.'
+				],
+				images: [WtdslTonight, WtdslThisWeekend]
+			},
+			{
+				title: 'Automated calendar feeds, saved lists, and community suggestions',
+				content: [
+					'To keep the calendar complete without constant manual entry, we pull listings automatically from around twenty Salt Lake venue and promoter calendars, including The Urban Lounge, The State Room, Red Butte Garden, Brighton, Hogle Zoo, and the Salt Lake arts calendar. People handle the rest: reviewing listings, fixing times and venues, and approving community submissions.',
+					'Event pages include add-to-calendar, share, and save actions. Signed-in users can group favorites into named lists, share lists with a partner or friends, and subscribe to a live calendar feed.'
+				],
+				images: [WtdslEvents, WtdslEventDetail]
+			}
+		],
+		relatedBlogPost: {
+			href: '/blog/introducing-whattodoinsaltlake',
+			title: 'Introducing What To Do In Salt Lake',
+			description:
+				'How we designed and built a two-week agenda of concerts, markets, shows, and meetups around Salt Lake to answer one question fast.'
+		}
 	}
 ];
