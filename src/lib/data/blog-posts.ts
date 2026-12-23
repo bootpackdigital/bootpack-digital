@@ -1,4 +1,5 @@
 import type { Picture } from 'vite-imagetools';
+import bookAMeetingTimeThumbnail from '../../images/bookameetingtime-screenshots/homepage.png?w=320;480;640;800;960;1200&enhanced';
 import whenToBuildACustomToolThumbnail from '../../images/when-to-build-a-custom-tool.jpg?w=320;480;640;800;960;1200&enhanced';
 import appAfterLaunchCostsThumbnail from '../../images/app-after-launch-costs.jpg?w=320;480;640;800;960;1200&enhanced';
 import whatToDoInSaltLakeThumbnail from '../../images/whattodoinsaltlake-screenshots/homepage.png?w=320;480;640;800;960;1200&enhanced';
@@ -28,6 +29,14 @@ export const formatBlogPostDate = (publishedAt: BlogPost['publishedAt']) =>
 	blogPostDateFormatter.format(new Date(`${publishedAt}T00:00:00Z`));
 
 export const blogPosts = [
+	{
+		title: 'Introducing Book a Meeting Time',
+		slug: 'introducing-book-a-meeting-time',
+		description:
+			'Book a Meeting Time gives you one booking link backed by your Google, Microsoft, and Apple calendars, with Zoom, Google Meet, or Teams built in.',
+		publishedAt: '2026-12-23',
+		thumbnail: bookAMeetingTimeThumbnail
+	},
 	{
 		title: 'When to stop duct-taping spreadsheets and build a custom tool',
 		slug: 'when-to-build-a-custom-tool',
