@@ -100,6 +100,7 @@
 >
   <a
     bind:this={media}
+    aria-hidden={caseStudyLink ? "true" : undefined}
     class={clsx(
       "relative block overflow-hidden bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
       featured ? "min-h-72 lg:min-h-[30rem]" : "rounded-md",
@@ -107,6 +108,7 @@
     data-sveltekit-reload={primaryIsExternal ? "" : undefined}
     href={primaryHref}
     rel={primaryIsExternal ? "noopener noreferrer" : undefined}
+    tabindex={caseStudyLink ? -1 : undefined}
     target={primaryIsExternal ? "_blank" : undefined}
   >
     <enhanced:img
@@ -166,7 +168,7 @@
         rel={primaryIsExternal ? "noopener noreferrer" : undefined}
         target={primaryIsExternal ? "_blank" : undefined}
       >
-        <h2
+        <h3
           class={clsx(
             "mt-3 font-bold tracking-tight hover:underline",
             featured
@@ -175,7 +177,7 @@
           )}
         >
           {title}
-        </h2>
+        </h3>
         <p
           class={clsx(
             "mt-4 text-base leading-7",

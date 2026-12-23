@@ -61,8 +61,8 @@
 </script>
 
 <Seo
-	title="{caseStudy.title} | Bootpack Digital"
-	description={caseStudy.description}
+	title={caseStudy.seoTitle ?? `${caseStudy.title} | Bootpack Digital`}
+	description={caseStudy.seoDescription ?? caseStudy.description}
 	canonical="/case-studies/{caseStudy.slug}"
 	ogType="article"
 	{ogImage}
@@ -109,10 +109,8 @@
 		</div>
 
 		{#if caseStudy.metrics && caseStudy.metrics.length > 0}
-			<dl
-				aria-label="Key outcomes"
-				class="grid overflow-hidden gap-px mt-12 rounded-xl md:grid-cols-3 md:mt-16"
-			>
+			<h2 class="sr-only">Key outcomes</h2>
+			<dl class="grid overflow-hidden gap-px mt-12 rounded-xl md:grid-cols-3 md:mt-16">
 				{#each caseStudy.metrics as metric (metric.label)}
 					<div class="px-6 py-7 bg-white/85">
 						<dt class="text-xs font-bold tracking-[0.16em] text-orange-700 uppercase">
@@ -283,12 +281,13 @@
 	<section class="overflow-hidden relative py-16 bg-white lg:py-24">
 		<div class="relative px-4 mx-auto max-w-4xl sm:px-6 lg:px-8">
 			<div class="space-y-20">
-				{#each caseStudy.sections as section (section.title)}
+				{#each caseStudy.sections as section, i (section.title)}
 					<div>
 						<p
-							class="text-center text-sm font-bold tracking-[0.16em] text-orange-700 uppercase"
+							aria-hidden="true"
+							class="text-center text-sm font-bold tracking-[0.16em] text-orange-700 tabular-nums"
 						>
-							Case Study Detail
+							{String(i + 1).padStart(2, '0')}
 						</p>
 						<h2
 							class="mt-2 text-center text-3xl font-extrabold tracking-tight leading-tight text-navy-700 sm:text-4xl"

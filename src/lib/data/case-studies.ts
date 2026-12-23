@@ -24,7 +24,9 @@ import type { ServiceSlug } from './services.js';
 export interface CaseStudy {
 	slug: string;
 	title: string;
+	seoTitle?: string;
 	description: string;
+	seoDescription?: string;
 	image: Picture;
 	link: string;
 	metrics?: {
@@ -121,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
 		link: 'https://wasatchfabrication.com',
 		metrics: [
 			{ value: '< 6 weeks', label: 'From idea to launch' },
-			{ value: '100%', label: 'Online quotes & Stripe billing' },
+			{ value: '1 portal', label: 'Quotes, jobs & Stripe billing' },
 			{ value: 'Daily', label: 'Iteration & shipping cadence' }
 		],
 		serviceSlugs: ['product-design', 'web-development', 'custom-software'],
@@ -187,43 +189,39 @@ export const caseStudies: CaseStudy[] = [
 	{
 		slug: 'here-kids-win',
 		title: "Primary Children's Hospital — Here Kids Win",
+		seoTitle: "Here Kids Win — Primary Children's | Bootpack Digital",
 		description:
-			'Partnering with the design team at Faktory, we built an interactive campaign website showcasing patient stories for Primary Children’s Hospital, seen by hundreds of thousands.',
+			"An interactive campaign website built with Faktory to showcase Primary Children's Hospital patient stories, seen by hundreds of thousands.",
 		image: HereKidsWin,
 		link: 'https://herekidswin.com/',
-		metrics: [
-			{ value: '100,000s', label: 'Visitors reached' },
-			{ value: 'Faktory', label: 'Design agency partner' },
-			{ value: 'Interactive', label: 'Patient story experience' }
-		],
-		serviceSlugs: ['web-development', 'product-design'],
+		serviceSlugs: ['web-development'],
 		features: [
 			{
 				title: 'Interactive patient story showcase',
 				description:
-					'Built to highlight submitted patient stories in a warm, engaging format that invites visitors to explore and share.',
+					'Built to showcase patient stories submitted for the "Here Kids Win" campaign in an engaging interactive experience.',
 				icon: 'users'
 			},
 			{
-				title: 'Engineered for high-visibility campaign traffic',
+				title: 'Built with Faktory for a wide audience',
 				description:
-					'Fast loading and responsive across phones and desktops so hundreds of thousands of visitors can browse smoothly.',
+					'Partnered with the design team at Faktory to deliver a campaign website seen by hundreds of thousands of visitors.',
 				icon: 'lightning'
 			}
 		],
 		sections: [
 			{
-				title: 'Bringing patient stories to life online',
+				title: 'Bringing patient stories to the web',
 				content: [
-					'When Primary Children’s Hospital launched the "Here Kids Win" campaign, they needed more than a static campaign page. They wanted an interactive website where visitors could explore submitted patient stories and feel the impact of the hospital’s work.',
-					'We partnered directly with the design team at Faktory to translate their creative direction into a responsive, interactive web experience that holds up on every screen size.'
+					'Primary Children\'s Hospital launched a campaign called "Here Kids Win" and wanted an interactive website to showcase the patient stories submitted as part of it.',
+					'We worked alongside the design team at Faktory to build the interactive experience from their designs, turning the campaign concept into a live site built for real visitors.'
 				]
 			},
 			{
-				title: 'Built to perform under campaign scale',
+				title: 'Seen by hundreds of thousands',
 				content: [
-					'Public awareness campaigns send large waves of traffic from social media, TV, and mobile devices. Every interaction and media asset needed to load quickly without getting in the way of the stories.',
-					'The finished experience was seen by hundreds of thousands of visitors and gave Primary Children’s Hospital a memorable digital home for the campaign.'
+					"The finished website gave Primary Children's Hospital a dedicated home for submitted patient stories throughout the campaign.",
+					'Hundreds of thousands of people visited the site to read and explore the stories shared by patients and families.'
 				]
 			}
 		]
@@ -232,42 +230,37 @@ export const caseStudies: CaseStudy[] = [
 		slug: 'wasatch-covers',
 		title: 'Wasatch Covers',
 		description:
-			'We rebuilt Wasatch Covers from a sluggish WordPress site onto a modern web stack, making page loads feel instant and dramatically improving customer conversion rates.',
+			'We rebuilt Wasatch Covers from a slow WordPress site onto a modern web stack so pages load fast and conversion rates dramatically improved.',
 		image: WasatchCovers,
 		link: 'https://wasatchcovers.com/',
-		metrics: [
-			{ value: 'WordPress → Modern', label: 'Full stack rebuild' },
-			{ value: 'Instant', label: 'Page load experience' },
-			{ value: 'Dramatically up', label: 'Conversion rates' }
-		],
-		serviceSlugs: ['web-development', 'seo'],
+		serviceSlugs: ['web-development'],
 		features: [
 			{
-				title: 'Modern performance rebuild',
+				title: 'Rebuilt off WordPress',
 				description:
-					'Replaced a slow WordPress site with a modern front-end architecture so pages load in a snap on mobile and desktop.',
+					'Replaced a sluggish WordPress site with modern web technologies so pages load in a snap.',
 				icon: 'lightning'
 			},
 			{
-				title: 'Frictionless path to inquiry',
+				title: 'Higher conversion rates',
 				description:
-					'Removing multi-second page waits kept shoppers engaged and dramatically lifted customer conversion rates.',
+					'Conversion rates went dramatically up once customers stopped waiting seconds for a single page to load.',
 				icon: 'users'
 			}
 		],
 		sections: [
 			{
-				title: 'Leaving WordPress performance bottlenecks behind',
+				title: 'Moving on from a slow WordPress site',
 				content: [
-					'Wasatch Covers was tired of their WordPress site’s sluggish performance. Potential customers were waiting seconds for a single page to load, creating unnecessary friction before they ever reached out for a quote.',
-					'We rebuilt the site from the ground up using modern web technologies, cutting out bloated plugins and slow server round-trips so every page loads in a snap.'
+					"Wasatch Covers was tired of their WordPress site's performance. Customers were waiting seconds just for a single page to load.",
+					'We rebuilt the site using modern web technologies so pages load in a snap instead of making visitors wait.'
 				]
 			},
 			{
-				title: 'Faster pages, stronger conversions',
+				title: 'Faster page loads, better conversions',
 				content: [
-					'Speed is not just a technical score—it directly shapes whether a visitor stays long enough to become a customer. Once customers stopped waiting seconds for pages to load, engagement improved across the site.',
-					'With the modern rebuild live, conversion rates went dramatically up and Wasatch Covers gained a fast, reliable foundation built for long-term growth.'
+					"Once customers weren't waiting seconds for every page to load, the difference showed up right away in how the site performed for the business.",
+					'Conversion rates went dramatically up on the rebuilt site.'
 				]
 			}
 		]

@@ -69,7 +69,7 @@ export const services: Service[] = [
 					"We work inside your existing brand and extend it into digital patterns that hold up across screens. If you're starting from scratch, we'll establish a practical visual direction alongside the interface."
 			}
 		],
-		relatedCaseStudySlugs: ['energy-safe-kids', 'here-kids-win'],
+		relatedCaseStudySlugs: ['energy-safe-kids', 'wasatch-fabrication'],
 		path: 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z'
 	},
 	{
@@ -149,7 +149,7 @@ export const services: Service[] = [
 			{
 				question: 'How fast can we get a first working version in front of our team?',
 				answer:
-					'We focus on the core workflow first and ship working software to a staging link early—often within the first couple of weeks—so your team can click through real screens and steer priorities based on actual use.'
+					'We focus on the core workflow first and ship working software to a staging link early, often within the first couple of weeks, so your team can click through real screens and steer priorities based on actual use.'
 			},
 			{
 				question: 'How do we know whether to build custom software or buy off-the-shelf?',
@@ -159,7 +159,7 @@ export const services: Service[] = [
 			{
 				question: 'Do we own the code and data?',
 				answer:
-					'Yes. Everything we build for you lives in your repositories and infrastructure with clean, standard TypeScript and SQL—no proprietary lock-in.'
+					'Yes. Everything we build for you lives in your repositories and infrastructure, written in standard TypeScript and SQL that any experienced developer can pick up.'
 			}
 		],
 		relatedCaseStudySlugs: ['wasatch-fabrication', 'energy-safe-kids'],
@@ -209,7 +209,7 @@ export const services: Service[] = [
 					'Yes. Most mobile apps need an admin panel, database, and API behind them. We build the full stack together so the mobile app and backend stay in sync.'
 			}
 		],
-		relatedCaseStudySlugs: ['wasatch-fabrication', 'energy-safe-kids'],
+		relatedCaseStudySlugs: [],
 		path: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'
 	},
 	{
@@ -243,7 +243,7 @@ export const services: Service[] = [
 			{
 				question: 'How is technical SEO different from buying blog posts?',
 				answer:
-					'Content cannot rank well on a slow, poorly structured site. We fix the underlying engineering—page speed, semantic HTML, internal linking, canonicals, sitemaps, and Schema.org markup—so search engines and visitors both get a fast, clear experience.'
+					'Content cannot rank well on a slow, poorly structured site. We fix the underlying engineering, including page speed, semantic HTML, internal linking, canonicals, sitemaps, and Schema.org markup, so search engines and visitors both get a fast, clear experience.'
 			},
 			{
 				question: 'Can you audit and fix our existing website without a full rebuild?',
@@ -256,7 +256,7 @@ export const services: Service[] = [
 					'We track real business outcomes alongside search metrics: Search Console impressions and clicks for commercial keywords, Core Web Vitals scores, and inquiries generated from organic pages.'
 			}
 		],
-		relatedCaseStudySlugs: ['wasatch-covers', 'energy-safe-kids'],
+		relatedCaseStudySlugs: [],
 		path: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'
 	}
 ];

@@ -59,7 +59,7 @@
 			featured: true,
 			link: 'https://herekidswin.com/',
 			linkText: 'Visit Here Kids Win',
-			caseStudyLink: '/case-studies/here-kids-win',
+			caseStudyLink: resolve('/case-studies/[slug]', { slug: 'here-kids-win' }),
 			poster: HereKidsWin,
 			video: '/videos/here-kids-win.mp4',
 			categories: ['Websites'],
@@ -82,7 +82,7 @@
 			link: 'https://energysafekids.org/',
 			linkText: 'Visit ESK',
 			poster: ESK,
-			caseStudyLink: '/case-studies/energy-safe-kids',
+			caseStudyLink: resolve('/case-studies/[slug]', { slug: 'energy-safe-kids' }),
 			categories: ['Custom Software', 'Websites'],
 			lazy: false
 		},
@@ -135,7 +135,7 @@
 			link: 'https://wasatchfabrication.com/',
 			linkText: 'Visit Wasatch Fabrication',
 			poster: WasatchFabrication,
-			caseStudyLink: '/case-studies/wasatch-fabrication',
+			caseStudyLink: resolve('/case-studies/[slug]', { slug: 'wasatch-fabrication' }),
 			categories: ['Custom Software', 'Websites'],
 			lazy: false
 		},
@@ -165,7 +165,7 @@
 				"They were tired of their WordPress site's performance so we rebuilt the thing using modern technologies. The site now loads in a snap. Check it out for yourself. Conversion rates are dramatically up now that customers aren't waiting seconds for a single page to load.",
 			link: 'https://wasatchcovers.com/',
 			linkText: 'Visit Wasatch Covers',
-			caseStudyLink: '/case-studies/wasatch-covers',
+			caseStudyLink: resolve('/case-studies/[slug]', { slug: 'wasatch-covers' }),
 			poster: WasatchCovers,
 			categories: ['Websites'],
 			lazy: false
@@ -399,6 +399,13 @@
 				</button>
 			{/each}
 		</div>
+
+		<p aria-live="polite" class="sr-only">
+			Showing {filteredProjects.length}
+			{filteredProjects.length === 1 ? 'project' : 'projects'}{activeCategory === 'All'
+				? ''
+				: ` in ${activeCategory}`}
+		</p>
 
 		<div class="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:gap-y-20 xl:grid-cols-3">
 			{#each firstGroup as project (project.title)}
