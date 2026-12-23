@@ -218,6 +218,15 @@ for (const [url, status, location] of /** @type {RedirectEntry[]} */ (redirects)
 
 const IMMUTABLE_CACHE_CONTROL = 'public,max-age=31536000,immutable';
 
+// Keep in sync with src/hooks.server.ts (which handles SSR and API responses).
+const HTML_SECURITY_HEADERS = {
+	'content-security-policy':
+		"frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net; frame-ancestors 'self'",
+	'x-content-type-options': 'nosniff',
+	'x-frame-options': 'SAMEORIGIN',
+	'referrer-policy': 'strict-origin-when-cross-origin'
+};
+
 /**
  * Serves a build asset with its build-time etag, honouring If-None-Match.
  * @param {Request} request
@@ -225,8 +234,14 @@ const IMMUTABLE_CACHE_CONTROL = 'public,max-age=31536000,immutable';
  * @returns {Response}
  */
 function serve_static(request, hit) {
+	const file = Bun.file(hit.file);
+	const security_headers = file.type.startsWith('text/html') ? HTML_SECURITY_HEADERS : {};
 	const cache_control = hit.immutable ? IMMUTABLE_CACHE_CONTROL : undefined;
-	const headers = { etag: hit.etag, ...(cache_control ? { 'cache-control': cache_control } : {}) };
+	const headers = {
+		etag: hit.etag,
+		...(cache_control ? { 'cache-control': cache_control } : {}),
+		...security_headers
+	};
 
 	const if_none_match = request.headers.get('if-none-match');
 	if (
@@ -237,8 +252,8 @@ function serve_static(request, hit) {
 		return new Response(null, { status: 304, headers });
 	}
 
-	return new Response(Bun.file(hit.file), {
-		headers: { 'content-type': Bun.file(hit.file).type, ...headers }
+	return new Response(file, {
+		headers: { 'content-type': file.type, ...headers }
 	});
 }
 

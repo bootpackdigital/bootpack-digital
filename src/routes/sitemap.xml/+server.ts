@@ -1,7 +1,13 @@
 import { caseStudies } from '#lib/data/case-studies.js';
 import { blogPosts } from '#lib/data/blog-posts.js';
 
-const routes = [
+type SitemapRoute = {
+	route: string;
+	priority: number;
+	lastmod?: string;
+};
+
+const routes: SitemapRoute[] = [
 	{
 		route: '/',
 		priority: 1
@@ -19,10 +25,6 @@ const routes = [
 		priority: 0.5
 	},
 	{
-		route: '/links',
-		priority: 0.3
-	},
-	{
 		route: '/services',
 		priority: 0.8
 	},
@@ -36,11 +38,13 @@ const routes = [
 	},
 	{
 		route: '/blog',
-		priority: 0.7
+		priority: 0.7,
+		lastmod: blogPosts[0].publishedAt
 	},
 	...blogPosts.map((post) => ({
 		route: `/blog/${post.slug}`,
-		priority: 0.7
+		priority: 0.7,
+		lastmod: post.publishedAt
 	})),
 	{
 		route: '/case-studies',
@@ -49,23 +53,7 @@ const routes = [
 	...caseStudies.map((study) => ({
 		route: `/case-studies/${study.slug}`,
 		priority: 0.7
-	})),
-	{
-		route: '/policies',
-		priority: 0.5
-	},
-	{
-		route: '/policies/privacy-policy',
-		priority: 0.3
-	},
-	{
-		route: '/policies/cookie-policy',
-		priority: 0.3
-	},
-	{
-		route: '/policies/terms-of-service',
-		priority: 0.3
-	}
+	}))
 ];
 
 export async function GET() {
@@ -88,7 +76,9 @@ export async function GET() {
 					.map(
 						(route) => `
             <url>
-                <loc>${website}${route.route}</loc>
+                <loc>${website}${route.route}</loc>${
+									route.lastmod ? `\n                <lastmod>${route.lastmod}</lastmod>` : ''
+								}
                 <changefreq>weekly</changefreq>
                 <priority>${route.priority}</priority>
             </url>

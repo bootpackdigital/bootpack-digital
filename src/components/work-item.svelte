@@ -161,7 +161,7 @@
         rel="noopener noreferrer"
         target="_blank"
       >
-        <h2
+        <h3
           class={clsx(
             "mt-3 font-bold tracking-tight hover:underline",
             featured
@@ -170,7 +170,7 @@
           )}
         >
           {title}
-        </h2>
+        </h3>
         <p
           class={clsx(
             "mt-4 text-base leading-7",

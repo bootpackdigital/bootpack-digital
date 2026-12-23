@@ -3,61 +3,23 @@
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 	import cover from '../../../images/app-after-launch-costs.jpg?w=480;800;1200;1600&enhanced';
 
+	const slug = 'app-after-launch-costs';
 	const headline = 'What does a custom app cost after launch?';
 	const description =
 		'A practical way to budget for hosting, third-party services, maintenance, support, and new features after your custom app goes live.';
 	const datePublished = '2026-10-25';
-	const canonical = '/blog/app-after-launch-costs';
-	const articleUrl = `https://bootpackdigital.com${canonical}`;
+	const canonical = `/blog/${slug}`;
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline,
-			datePublished,
-			dateModified: datePublished,
-			description,
-			image: 'https://bootpackdigital.com/og-blog-app-after-launch-costs.jpg',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': articleUrl
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: headline,
-					item: articleUrl
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug,
+		headline,
+		description,
+		datePublished,
+		image: `/og-blog-${slug}.jpg`
+	});
 </script>
 
 <Seo
