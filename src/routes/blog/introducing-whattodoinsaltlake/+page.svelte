@@ -225,7 +225,7 @@
 		<p>
 			We built it the same way we build for clients. If you need a content-heavy site that stays
 			current without a lot of manual work, that is what our
-			<a href="/services#web-development">web application development</a> work is for.
+			<a href="/services/web-development">web application development</a> work is for.
 		</p>
 	</div>
 </div>

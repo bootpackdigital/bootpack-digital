@@ -68,15 +68,17 @@
 						capture_pageleave: false,
 						capture_pageview: false,
 						defaults: '2026-05-30',
-						ui_host: 'https://us.posthog.com'
-					});
-					posthogInstance = posthog;
-					registerPostHog(posthog);
+						ui_host: 'https://us.posthog.com',
+						loaded: () => {
+							posthogInstance = posthog;
+							registerPostHog(posthog);
 
-					if (lastPostHogPageviewUrl !== window.location.href) {
-						lastPostHogPageviewUrl = window.location.href;
-						posthog.capture('$pageview');
-					}
+							if (lastPostHogPageviewUrl !== window.location.href) {
+								lastPostHogPageviewUrl = window.location.href;
+								posthog.capture('$pageview');
+							}
+						}
+					});
 				});
 			};
 
