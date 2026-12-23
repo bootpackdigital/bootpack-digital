@@ -72,7 +72,7 @@
 							class="inline-flex gap-2 items-center mt-6 text-sm font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
 							href="{resolve('open-source')}#pagespeed"
 						>
-							See how we track PageSpeed scores
+							See our open-source PageSpeed Score Tracker
 							<LinkArrow />
 						</a>
 					{/if}

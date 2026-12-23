@@ -33,7 +33,7 @@
           {#if link.url === "/contact"}
             <a
               aria-current={page.url.pathname === link.url ? "page" : undefined}
-              class="py-2 px-4 ml-3 text-base font-semibold text-white bg-orange-700 rounded-lg transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+              class="py-2 px-4 ml-3 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
               href={resolveRoute(link.url)}
             >
               {link.label}

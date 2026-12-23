@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PUBLIC_TEST_CONTACT_FORM } from '$app/env/public';
+  import { getBookingUrl } from '#lib/booking.js';
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
@@ -16,11 +17,7 @@
   let submitted = $state(false);
   let isSubmitting = $state(false);
   let errorMessage = $state("");
-  let selectedProjectType = $state<string | null>(null);
-
-  const toggleProjectType = (option: string) => {
-    selectedProjectType = selectedProjectType === option ? null : option;
-  };
+  let selectedProjectType = $state("");
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -100,20 +97,24 @@
     <div class="flex flex-wrap gap-2">
       {#each projectTypes as option (option)}
         {@const isSelected = selectedProjectType === option}
-        <button
-          aria-pressed={isSelected}
+        <label
           class={clsx(
-            "py-2 px-3.5 text-sm font-semibold rounded-full border transition-colors",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
+            "py-2 px-3.5 text-sm font-semibold rounded-full border transition-colors cursor-pointer",
+            "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy-600",
             isSelected
               ? "text-white bg-navy-700 border-navy-700 hover:bg-navy-600"
               : "text-navy-700 bg-white border-blue-200 hover:bg-blue-50 hover:border-blue-400",
           )}
-          onclick={() => toggleProjectType(option)}
-          type="button"
         >
+          <input
+            bind:group={selectedProjectType}
+            class="sr-only"
+            name="projectType"
+            type="radio"
+            value={option}
+          />
           {option}
-        </button>
+        </label>
       {/each}
     </div>
   </fieldset>
@@ -222,6 +223,7 @@
         aria-required="true"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="message"
+        maxlength={4900}
         name="message"
         placeholder="Please give us details about what you're trying to accomplish"
         required
@@ -245,7 +247,7 @@
       class={clsx(
         "py-3 px-6 w-full text-base font-semibold text-white bg-orange-700 rounded-lg transition-colors shrink-0",
         "sm:w-auto",
-        "hover:bg-orange-600",
+        "hover:bg-orange-800",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
         "disabled:opacity-60 disabled:cursor-not-allowed",
       )}
@@ -272,7 +274,7 @@
       </p>
       <a
         class="inline-flex gap-2 items-center py-3 px-5 mt-4 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
-        href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website_contact_thanks"
+        href={getBookingUrl("contact_thanks")}
         rel="noopener noreferrer"
         target="_blank"
       >

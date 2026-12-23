@@ -79,7 +79,7 @@
 		logo: 'https://bootpackdigital.com/bpd-color-horizontal.png',
 		image: 'https://bootpackdigital.com/bpd-color-horizontal.png',
 		description:
-			'Bootpack Digital is a web and app development agency based in Salt Lake City, Utah. We specialize in custom websites, mobile apps, and web software applications, leveraging 18+ years of experience to help businesses grow.',
+			'Bootpack Digital is a web and app development agency based in Salt Lake City, Utah. We specialize in custom websites, mobile apps, and web software applications, leveraging 20+ years of experience to help businesses grow.',
 		address: {
 			'@context': 'https://schema.org',
 			'@type': 'PostalAddress',

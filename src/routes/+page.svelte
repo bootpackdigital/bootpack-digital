@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { getBookingUrl } from '#lib/booking.js';
 	import { caseStudies } from '#lib/data/case-studies.js';
 	import { services } from '#lib/data/services.js';
 	import Brands from '../components/brands.svelte';
@@ -65,13 +66,13 @@
 				</p>
 				<div class="flex flex-wrap gap-3 items-center mt-7">
 					<a
-						class="inline-flex items-center py-3 px-5 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+						class="inline-flex items-center py-3 px-5 text-base font-semibold text-white bg-orange-700 rounded-lg transition-colors hover:bg-orange-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
 						href={resolve('contact')}
 					>Request a Free Quote</a>
 
 					<a
 						class="inline-flex items-center py-3 px-5 text-base font-semibold text-navy-700 bg-white/90 rounded-lg border border-navy-700 transition-colors hover:bg-navy-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
-						href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website"
+						href={getBookingUrl('hero')}
 						rel="noopener noreferrer"
 						target="_blank"
 					>
@@ -110,10 +111,7 @@
 	<WhatMakesUsDifferent />
 </div>
 
-<section
-	class="px-4 py-16 bg-blue-50 sm:px-6 md:py-24 lg:px-8 lg:py-28"
-	style="content-visibility: auto; contain-intrinsic-size: auto 700px;"
->
+<section class="px-4 py-16 bg-blue-50 sm:px-6 md:py-24 lg:px-8 lg:py-28">
 	<div class="mx-auto max-w-7xl">
 		<div class="grid gap-6 items-end mb-12 md:grid-cols-[1fr_auto] md:mb-16">
 			<div>
@@ -133,9 +131,8 @@
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 			{#each services as service, i (service.id)}
-				<a
-					class="flex flex-col p-6 bg-white rounded-2xl border border-blue-200 transition-colors group hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-7"
-					href="{resolve('services')}#{service.id}"
+				<article
+					class="relative flex flex-col p-6 bg-white rounded-2xl border border-blue-200 transition-colors group hover:border-blue-400 sm:p-7"
 				>
 					<div class="flex justify-between items-center">
 						<span class="text-xs font-bold tracking-[0.16em] text-orange-700 tabular-nums">
@@ -155,28 +152,31 @@
 							<path d={service.path} />
 						</svg>
 					</div>
-					<h3 class="mt-5 text-xl font-bold tracking-tight text-navy-700 group-hover:underline">
-						{service.shortTitle}
+					<h3 class="mt-5 text-xl font-bold tracking-tight text-navy-700">
+						<a
+							class="rounded-sm after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+							href="{resolve('services')}#{service.id}"
+						>
+							{service.shortTitle}
+						</a>
 					</h3>
 					<p class="mt-2 text-base leading-7 text-gray-600">
 						{service.shortSummary}
 					</p>
 					<span
+						aria-hidden="true"
 						class="inline-flex items-center pt-5 mt-auto text-sm font-semibold text-blue-700 group-hover:text-blue-500"
 					>
 						See what's included
 						<LinkArrow class="ml-1.5" />
 					</span>
-				</a>
+				</article>
 			{/each}
 		</div>
 	</div>
 </section>
 
-<section
-	class="px-4 py-16 bg-white sm:px-6 md:py-24 lg:px-8 lg:py-28"
-	style="content-visibility: auto; contain-intrinsic-size: auto 900px;"
->
+<section class="px-4 py-16 bg-white sm:px-6 md:py-24 lg:px-8 lg:py-28">
 	<div class="mx-auto max-w-7xl">
 		<div class="grid gap-6 items-end mb-12 md:grid-cols-[1fr_auto] md:mb-16">
 			<div>
@@ -198,55 +198,54 @@
 			{#each featuredCaseStudies as study (study.slug)}
 				{@const metrics = caseStudyMetrics[study.slug] ?? []}
 				<article
-					class="flex overflow-hidden flex-col bg-blue-50 rounded-2xl border border-blue-200 group"
+					class="relative flex overflow-hidden flex-col bg-blue-50 rounded-2xl border border-blue-200 group"
 				>
-					<a
-						class="flex flex-col flex-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-600"
-						href={resolve(`case-studies/${study.slug}`)}
-					>
-						<div class="overflow-hidden bg-blue-100">
-							<enhanced:img
-								alt={study.title}
-								class="object-cover w-full transition-transform duration-500 ease-out aspect-[16/10] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-								loading="lazy"
-								sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)"
-								src={study.image}
-							/>
-						</div>
+					<div class="overflow-hidden bg-blue-100">
+						<enhanced:img
+							alt=""
+							class="object-cover w-full transition-transform duration-500 ease-out aspect-[16/10] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+							loading="lazy"
+							sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)"
+							src={study.image}
+						/>
+					</div>
 
-						<div class="flex flex-col flex-1 p-6 sm:p-8">
-							<h3
-								class="text-2xl font-bold tracking-tight text-navy-700 group-hover:underline sm:text-3xl"
+					<div class="flex flex-col flex-1 p-6 sm:p-8">
+						<h3 class="text-2xl font-bold tracking-tight text-navy-700 sm:text-3xl">
+							<a
+								class="rounded-sm after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+								href={resolve(`case-studies/${study.slug}`)}
 							>
 								{study.title}
-							</h3>
-							<p class="mt-3 text-base leading-7 text-gray-600">
-								{study.description}
-							</p>
+							</a>
+						</h3>
+						<p class="mt-3 text-base leading-7 text-gray-600">
+							{study.description}
+						</p>
 
-							{#if metrics.length > 0}
-								<dl class="grid grid-cols-2 gap-4 pt-5 mt-6 border-t border-blue-200">
-									{#each metrics as metric (metric.label)}
-										<div>
-											<dt class="text-xs font-bold tracking-[0.14em] text-orange-700 uppercase">
-												{metric.label}
-											</dt>
-											<dd class="mt-1 text-lg font-bold tracking-tight text-navy-700 sm:text-xl">
-												{metric.value}
-											</dd>
-										</div>
-									{/each}
-								</dl>
-							{/if}
+						{#if metrics.length > 0}
+							<dl class="grid grid-cols-2 gap-4 pt-5 mt-6 border-t border-blue-200">
+								{#each metrics as metric (metric.label)}
+									<div>
+										<dt class="text-xs font-bold tracking-[0.14em] text-orange-700 uppercase">
+											{metric.label}
+										</dt>
+										<dd class="mt-1 text-lg font-bold tracking-tight text-navy-700 sm:text-xl">
+											{metric.value}
+										</dd>
+									</div>
+								{/each}
+							</dl>
+						{/if}
 
-							<span
-								class="inline-flex items-center pt-6 mt-auto text-sm font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 group-hover:text-blue-500"
-							>
-								Read the {study.title} case study
-								<LinkArrow class="ml-2" />
-							</span>
-						</div>
-					</a>
+						<span
+							aria-hidden="true"
+							class="inline-flex items-center pt-6 mt-auto text-sm font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 group-hover:text-blue-500"
+						>
+							Read the {study.title} case study
+							<LinkArrow class="ml-2" />
+						</span>
+					</div>
 				</article>
 			{/each}
 		</div>
@@ -254,12 +253,9 @@
 </section>
 
 {#if featuredTestimonialStudy?.testimonial}
-	<section
-		class="px-4 py-16 bg-navy-800 sm:px-6 md:py-24 lg:px-8"
-		style="content-visibility: auto; contain-intrinsic-size: auto 420px;"
-	>
+	<section class="px-4 py-16 bg-navy-800 sm:px-6 md:py-24 lg:px-8">
 		<div class="mx-auto max-w-4xl">
-			<p class="text-sm font-bold tracking-[0.16em] text-orange-300 uppercase">Client feedback</p>
+			<h2 class="text-sm font-bold tracking-[0.16em] text-orange-300 uppercase">Client feedback</h2>
 			<figure class="mt-6">
 				<blockquote
 					class="text-2xl font-semibold tracking-tight leading-snug text-white sm:text-3xl lg:text-4xl lg:leading-tight"

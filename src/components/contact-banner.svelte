@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { getBookingUrl } from '#lib/booking.js';
 	import clsx from 'clsx';
 
 	interface Props {
@@ -39,7 +40,7 @@
 				{#if showBookCall}
 					<a
 						class="inline-flex items-center py-3 px-5 text-base font-semibold text-navy-700 bg-white rounded-lg border border-navy-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
-						href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website"
+						href={getBookingUrl('contact_banner')}
 						rel="noopener noreferrer"
 						target="_blank"
 					>
