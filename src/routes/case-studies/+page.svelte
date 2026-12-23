@@ -9,7 +9,7 @@
 
 <Seo
 	title="Case Studies | Bootpack Digital"
-	description="Real builds from Bootpack Digital: custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds."
+	description="Real builds from Bootpack Digital: iOS and Android apps, custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds."
 	canonical="/case-studies"
 	ogImage="/og-case-studies.jpg"
 	ogImageAlt="Bootpack Digital case studies"
@@ -18,7 +18,7 @@
 		'@type': 'CollectionPage',
 		headline: 'Case Studies',
 		description:
-			'Real builds from Bootpack Digital: custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds.',
+			'Real builds from Bootpack Digital: iOS and Android apps, custom portals, multi-site platforms, interactive campaigns, and fast modern web rebuilds.',
 		mainEntity: {
 			'@type': 'ItemList',
 			itemListElement: caseStudies.map((study, i) => ({
@@ -31,7 +31,7 @@
 />
 
 <ContentPageHero
-	description="Multi-site platforms, custom operations portals, interactive public campaigns, and fast modern rebuilds. See how each project came together and what changed after launch."
+	description="iOS and Android apps, multi-site platforms, custom operations portals, interactive campaigns, and fast modern rebuilds. See how each project came together and what changed after launch."
 	eyebrow="Case studies"
 	heading="The full story behind the work, from first call to launch."
 	linkHref={resolve('work')}

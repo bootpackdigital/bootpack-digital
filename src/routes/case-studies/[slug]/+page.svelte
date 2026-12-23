@@ -164,7 +164,7 @@
 					{/each}
 				</dl>
 
-				<div class="mt-10">
+				<div class="flex flex-wrap gap-x-6 gap-y-3 items-center mt-10">
 					<a
 						class="inline-flex items-center text-base font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
 						href={caseStudy.link}
@@ -175,6 +175,30 @@
 						<LinkArrow class="ml-2" />
 						<span class="sr-only"> (opens a new tab)</span>
 					</a>
+					{#if caseStudy.appStore}
+						<a
+							class="inline-flex items-center text-base font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+							href={caseStudy.appStore}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							App Store
+							<LinkArrow class="ml-1.5" />
+							<span class="sr-only"> listing for {caseStudy.title} (opens a new tab)</span>
+						</a>
+					{/if}
+					{#if caseStudy.playStore}
+						<a
+							class="inline-flex items-center text-base font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+							href={caseStudy.playStore}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							Google Play
+							<LinkArrow class="ml-1.5" />
+							<span class="sr-only"> listing for {caseStudy.title} (opens a new tab)</span>
+						</a>
+					{/if}
 				</div>
 			</div>
 
@@ -266,7 +290,7 @@
 						</div>
 
 						{#if section.image}
-							<figure class="my-10">
+							<figure class={section.imageNarrow ? 'mx-auto my-10 max-w-xs' : 'my-10'}>
 								<enhanced:img
 									alt={section.imageAlt || section.title}
 									class="w-full rounded-xl shadow-lg transition-shadow duration-500 hover:shadow-2xl"
