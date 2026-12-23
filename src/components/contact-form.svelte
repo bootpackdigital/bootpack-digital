@@ -1,6 +1,7 @@
 <script lang="ts">
   import { PUBLIC_TEST_CONTACT_FORM } from '$app/env/public';
   import { getBookingUrl } from '#lib/booking.js';
+  import { trackEvent } from '#lib/analytics.js';
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
@@ -24,6 +25,7 @@
 
     if (PUBLIC_TEST_CONTACT_FORM === "true") {
       submitted = true;
+      trackEvent("contact_form_submitted");
       return;
     }
 
@@ -33,6 +35,7 @@
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
+      trackEvent("contact_form_error", { reason: "captcha_missing" });
       return;
     }
 
@@ -66,17 +69,20 @@
 
       if (response.ok) {
         submitted = true;
+        trackEvent("contact_form_submitted");
       } else {
         const data = await response.json().catch(() => ({}));
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
+        trackEvent("contact_form_error", { reason: "api_error", status: response.status });
         turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage =
         "Oops! There was a problem submitting your form. Please try again, or email us at hey@bootpackdigital.com.";
+      trackEvent("contact_form_error", { reason: "network_error" });
       turnstile?.reset();
     } finally {
       isSubmitting = false;
@@ -275,6 +281,7 @@
       <a
         class="inline-flex gap-2 items-center py-3 px-5 mt-4 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
         href={getBookingUrl("contact_thanks")}
+        onclick={() => trackEvent("book_call_clicked", { source: "contact_thanks" })}
         rel="noopener noreferrer"
         target="_blank"
       >

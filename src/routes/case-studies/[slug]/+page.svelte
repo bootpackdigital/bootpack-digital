@@ -2,10 +2,19 @@
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
+	import { buildCaseStudyJsonLd } from '#lib/seo/schema.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	let caseStudy = $derived(data.caseStudy);
+	let jsonLd = $derived(
+		buildCaseStudyJsonLd({
+			slug: caseStudy.slug,
+			title: caseStudy.title,
+			description: caseStudy.description,
+			image: `/og-case-study-${caseStudy.slug}.jpg`
+		})
+	);
 </script>
 
 <Seo
@@ -15,46 +24,7 @@
 	ogType="article"
 	ogImage="/og-case-study-{caseStudy.slug}.jpg"
 	ogImageAlt="{caseStudy.title} case study"
-	jsonLd={[
-		{
-			'@context': 'https://schema.org',
-			'@type': 'Article',
-			headline: caseStudy.title,
-			description: caseStudy.description,
-			image: `https://bootpackdigital.com/images/case-studies/${caseStudy.slug}.jpg`,
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Case Studies',
-					item: 'https://bootpackdigital.com/case-studies'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: caseStudy.title,
-					item: `https://bootpackdigital.com/case-studies/${caseStudy.slug}`
-				}
-			]
-		}
-	]}
+	{jsonLd}
 />
 
 <div class="px-4 mx-auto sm:px-6 lg:px-8">
@@ -208,17 +178,13 @@
 		<div class="relative px-4 sm:px-6 lg:px-8">
 			<div class="prose prose-lg text-gray-500 mx-auto">
 				{#each caseStudy.sections as section}
-					<h2>
-						<span
-							class="block text-center text-base font-semibold tracking-wide text-blue-600 uppercase"
-						>
-							Case Study Detail
-						</span>
-						<span
-							class="mt-2 block text-center text-3xl leading-8 font-extrabold tracking-tight text-navy-900 sm:text-4xl"
-						>
-							{section.title}
-						</span>
+					<p class="mb-2 text-center text-base font-semibold tracking-wide text-blue-600 uppercase">
+						Case Study Detail
+					</p>
+					<h2
+						class="mt-0 text-center text-3xl leading-8 font-extrabold tracking-tight text-navy-900 sm:text-4xl"
+					>
+						{section.title}
 					</h2>
 					{#each section.content as paragraph}
 						<p class="mt-8 text-xl text-gray-500 leading-8">

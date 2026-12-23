@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PUBLIC_TEST_CONTACT_FORM } from '$app/env/public';
+  import { trackEvent } from '#lib/analytics.js';
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
@@ -28,6 +29,7 @@
 
     if (PUBLIC_TEST_CONTACT_FORM === "true") {
       submitted = true;
+      trackEvent("free_website_applied");
       return;
     }
 
@@ -37,6 +39,7 @@
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
+      trackEvent("free_website_error", { reason: "captcha_missing" });
       return;
     }
 
@@ -69,16 +72,22 @@
 
       if (response.ok) {
         submitted = true;
+        trackEvent("free_website_applied");
       } else {
         const data = await response.json().catch(() => ({}));
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your application";
+        trackEvent("free_website_error", {
+          reason: "api_error",
+          status: response.status,
+        });
         turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage = "Oops! There was a problem submitting your application";
+      trackEvent("free_website_error", { reason: "network_error" });
       turnstile?.reset();
     } finally {
       isSubmitting = false;

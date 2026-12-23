@@ -8,11 +8,13 @@
 	import Footer from '../components/footer.svelte';
 	import Header from '../components/header.svelte';
 	import { PUBLIC_POSTHOG_ENABLED } from '$app/env/public';
+	import { registerPostHog } from '#lib/analytics.js';
 
 	let { children } = $props();
 
 	// posthog is loaded lazily; hold a reference so the nav hooks below can use it
 	let posthogInstance: Awaited<typeof import('posthog-js')>['default'] | null = null;
+	let lastPostHogPageviewUrl = '';
 
 	onNavigate((navigation) => {
 		if (navigation.shallow && navigation.type === 'goto') return;
@@ -34,13 +36,26 @@
 
 			return posthogInstance?.capture('$pageleave');
 		});
-
-		afterNavigate(({ shallow, type }) => {
-			if (shallow && type === 'goto') return;
-
-			return posthogInstance?.capture('$pageview');
-		});
 	}
+
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		if (typeof window !== 'undefined') {
+			if (type !== 'enter') {
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({
+					event: 'virtual_page_view',
+					page_path: window.location.pathname
+				});
+			}
+
+			if (PUBLIC_POSTHOG_ENABLED !== 'false' && posthogInstance) {
+				lastPostHogPageviewUrl = window.location.href;
+				posthogInstance.capture('$pageview');
+			}
+		}
+	});
 
 	onMount(() => {
 		import('../functions/printBootpackConsoleInfo').then((m) => m.printBootpackConsoleInfo());
@@ -56,6 +71,12 @@
 						ui_host: 'https://us.posthog.com'
 					});
 					posthogInstance = posthog;
+					registerPostHog(posthog);
+
+					if (lastPostHogPageviewUrl !== window.location.href) {
+						lastPostHogPageviewUrl = window.location.href;
+						posthog.capture('$pageview');
+					}
 				});
 			};
 
@@ -81,21 +102,18 @@
 		description:
 			'Bootpack Digital is a web and app development agency based in Salt Lake City, Utah. We specialize in custom websites, mobile apps, and web software applications, leveraging 20+ years of experience to help businesses grow.',
 		address: {
-			'@context': 'https://schema.org',
 			'@type': 'PostalAddress',
-			streetAddress: 'PO Box 711235',
 			addressLocality: 'Salt Lake City',
 			addressRegion: 'UT',
 			addressCountry: 'US',
 			postalCode: '84171'
 		},
 		geo: {
-			'@context': 'https://schema.org',
 			'@type': 'GeoCoordinates',
 			latitude: 40.7608,
 			longitude: -111.891
 		},
-		areaServed: 'US',
+		areaServed: ['Salt Lake City', 'Utah', 'United States'],
 		telephone: '+18018395287',
 		email: 'hey@bootpackdigital.com',
 		priceRange: '$$$',
@@ -107,15 +125,16 @@
 			sameAs: [
 				'https://www.facebook.com/michaelwbonner',
 				'https://www.instagram.com/michael__bonner/',
-				'https://github.com/michaelbonner',
-				'https://g.page/bootpack'
+				'https://github.com/michaelbonner'
 			]
 		},
 		foundingDate: '2019',
 		sameAs: [
 			'https://www.facebook.com/bootpackdigital',
 			'https://www.instagram.com/bootpack.digital',
-			'https://github.com/bootpackdigital'
+			'https://github.com/bootpackdigital',
+			'https://g.page/bootpack',
+			'https://www.yelp.com/biz/bootpack-digital-salt-lake-city'
 		],
 		openingHoursSpecification: [
 			{
@@ -135,7 +154,6 @@
 			}
 		],
 		hasOfferCatalog: {
-			'@context': 'https://schema.org',
 			'@type': 'OfferCatalog',
 			name: 'Services',
 			itemListElement: [
@@ -155,14 +173,8 @@
 					name: 'Mobile App Development',
 					description: 'Custom mobile app development services.'
 				},
-				{ name: 'Marketing', description: 'Custom marketing services.' },
-				{ name: 'SEO', description: 'Custom SEO services.' },
-				{
-					name: 'Social Media',
-					description: 'Custom social media services.'
-				}
+				{ name: 'SEO', description: 'Custom SEO services.' }
 			].map((service) => ({
-				'@context': 'https://schema.org',
 				'@type': 'Offer',
 				itemOffered: {
 					'@type': 'Service',
@@ -179,25 +191,18 @@
 <svelte:head>
 	<script>
 		if (typeof window !== 'undefined') {
-			function loadGtag() {
+			function loadGtm() {
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 				var s = document.createElement('script');
-				s.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-KCZ4PZC';
+				s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KCZ4PZC';
 				s.async = true;
 				document.head.appendChild(s);
-				window.dataLayer = window.dataLayer || [];
-				function gtag() {
-					window.dataLayer.push(arguments);
-				}
-				window.gtag = gtag;
-				gtag('js', new Date());
-				gtag('config', 'GTM-KCZ4PZC', {
-					page_path: window.location.pathname
-				});
 			}
 			if ('requestIdleCallback' in window) {
-				requestIdleCallback(loadGtag);
+				requestIdleCallback(loadGtm);
 			} else {
-				setTimeout(loadGtag, 3500);
+				setTimeout(loadGtm, 3500);
 			}
 		}
 	</script>

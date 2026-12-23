@@ -2,6 +2,7 @@
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 
 	import homepage from '../../../images/joblisting-app-screenshots/homepage.jpg?enhanced';
 	import jobListings from '../../../images/joblisting-app-screenshots/job-listings.jpg?enhanced';
@@ -16,52 +17,14 @@
 
 	const datePublished = '2026-03-25';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: 'Introducing JobListing.app',
-			datePublished,
-			dateModified: datePublished,
-			description:
-				'JobListing gives growing teams a branded careers page and a focused way to collect applications, manage candidates, and schedule interviews.',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': 'https://bootpackdigital.com/blog/introducing-joblisting'
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'Introducing JobListing.app',
-					item: 'https://bootpackdigital.com/blog/introducing-joblisting'
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug: 'introducing-joblisting',
+		headline: 'Introducing JobListing.app',
+		description:
+			'JobListing gives growing teams a branded careers page and a focused way to collect applications, manage candidates, and schedule interviews.',
+		datePublished,
+		image: '/og-blog-introducing-joblisting.jpg'
+	});
 </script>
 
 <Seo

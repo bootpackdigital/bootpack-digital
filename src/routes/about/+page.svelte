@@ -67,7 +67,7 @@
 </script>
 
 <Seo
-	title="About Bootpack Digital, a Utah-based Web and App Development Agency"
+	title="About Bootpack Digital | Salt Lake City Web & App Studio"
 	description="Bootpack Digital is a web and app development agency in Salt Lake City, Utah. Founded in 2019, building for the web since 2006."
 	canonical="/about"
 	ogImage="/og-about.jpg"
