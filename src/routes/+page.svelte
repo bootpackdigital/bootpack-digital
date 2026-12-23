@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { caseStudies } from '#lib/data/case-studies.js';
+	import { services } from '#lib/data/services.js';
 	import Brands from '../components/brands.svelte';
 	import ContactBanner from '../components/contact-banner.svelte';
 	import LinkArrow from '../components/link-arrow.svelte';
@@ -12,6 +14,26 @@
 		{ value: 'Founder-led', label: "Who you'll work with" },
 		{ value: '1 business day', label: 'Typical reply time' }
 	];
+
+	const caseStudyMetrics: Record<string, { value: string; label: string }[]> = {
+		'wasatch-fabrication': [
+			{ value: '< 6 weeks', label: 'Idea to launch' },
+			{ value: 'Quotes & Stripe', label: 'Custom portal & billing' }
+		],
+		'energy-safe-kids': [
+			{ value: '30+ partner sites', label: 'One shared platform' },
+			{ value: '4 weeks → 1 hour', label: 'Partner onboarding' }
+		]
+	};
+
+	const featuredSlugs = ['wasatch-fabrication', 'energy-safe-kids'] as const;
+	const featuredCaseStudies = featuredSlugs
+		.map((slug) => caseStudies.find((study) => study.slug === slug))
+		.filter((study) => study !== undefined);
+
+	const featuredTestimonialStudy = caseStudies.find(
+		(study) => study.slug === 'wasatch-fabrication' && study.testimonial
+	);
 </script>
 
 <Seo
@@ -41,12 +63,23 @@
 					<span class="font-semibold text-navy-700">apps</span>, and custom
 					<span class="font-semibold text-navy-700">software</span> that just works.
 				</p>
-				<div class="flex flex-wrap gap-x-6 gap-y-4 items-center mt-7">
+				<div class="flex flex-wrap gap-3 items-center mt-7">
 					<a
 						class="inline-flex items-center py-3 px-5 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
 						href={resolve('contact')}
 					>Request a Free Quote</a>
 
+					<a
+						class="inline-flex items-center py-3 px-5 text-base font-semibold text-navy-700 bg-white/90 rounded-lg border border-navy-700 transition-colors hover:bg-navy-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+						href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						Book a 30-min call
+						<span class="sr-only"> (opens a new tab)</span>
+					</a>
+				</div>
+				<div class="mt-4">
 					<a
 						class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
 						href={resolve('work')}
@@ -76,6 +109,189 @@
 <div style="content-visibility: auto; contain-intrinsic-size: auto 900px;">
 	<WhatMakesUsDifferent />
 </div>
+
+<section
+	class="px-4 py-16 bg-blue-50 sm:px-6 md:py-24 lg:px-8 lg:py-28"
+	style="content-visibility: auto; contain-intrinsic-size: auto 700px;"
+>
+	<div class="mx-auto max-w-7xl">
+		<div class="grid gap-6 items-end mb-12 md:grid-cols-[1fr_auto] md:mb-16">
+			<div>
+				<p class="text-sm font-bold tracking-[0.16em] text-orange-700 uppercase">Services</p>
+				<h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-700 sm:text-4xl">
+					Design, web, mobile, and SEO under one roof
+				</h2>
+			</div>
+			<a
+				class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600 md:justify-self-end"
+				href={resolve('services')}
+			>
+				Explore all services
+				<LinkArrow class="ml-2" />
+			</a>
+		</div>
+
+		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+			{#each services as service, i (service.id)}
+				<a
+					class="flex flex-col p-6 bg-white rounded-2xl border border-blue-200 transition-colors group hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-7"
+					href="{resolve('services')}#{service.id}"
+				>
+					<div class="flex justify-between items-center">
+						<span class="text-xs font-bold tracking-[0.16em] text-orange-700 tabular-nums">
+							{String(i + 1).padStart(2, '0')}
+						</span>
+						<svg
+							aria-hidden="true"
+							class="size-6 text-blue-600"
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="1.5"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path d={service.path} />
+						</svg>
+					</div>
+					<h3 class="mt-5 text-xl font-bold tracking-tight text-navy-700 group-hover:underline">
+						{service.shortTitle}
+					</h3>
+					<p class="mt-2 text-base leading-7 text-gray-600">
+						{service.shortSummary}
+					</p>
+					<span
+						class="inline-flex items-center pt-5 mt-auto text-sm font-semibold text-blue-700 group-hover:text-blue-500"
+					>
+						See what's included
+						<LinkArrow class="ml-1.5" />
+					</span>
+				</a>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<section
+	class="px-4 py-16 bg-white sm:px-6 md:py-24 lg:px-8 lg:py-28"
+	style="content-visibility: auto; contain-intrinsic-size: auto 900px;"
+>
+	<div class="mx-auto max-w-7xl">
+		<div class="grid gap-6 items-end mb-12 md:grid-cols-[1fr_auto] md:mb-16">
+			<div>
+				<p class="text-sm font-bold tracking-[0.16em] text-orange-700 uppercase">Case studies</p>
+				<h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-700 sm:text-4xl">
+					Real builds and measurable outcomes
+				</h2>
+			</div>
+			<a
+				class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600 md:justify-self-end"
+				href={resolve('case-studies')}
+			>
+				Read all case studies
+				<LinkArrow class="ml-2" />
+			</a>
+		</div>
+
+		<div class="grid gap-8 lg:grid-cols-2 lg:gap-10">
+			{#each featuredCaseStudies as study (study.slug)}
+				{@const metrics = caseStudyMetrics[study.slug] ?? []}
+				<article
+					class="flex overflow-hidden flex-col bg-blue-50 rounded-2xl border border-blue-200 group"
+				>
+					<a
+						class="flex flex-col flex-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy-600"
+						href={resolve(`case-studies/${study.slug}`)}
+					>
+						<div class="overflow-hidden bg-blue-100">
+							<enhanced:img
+								alt={study.title}
+								class="object-cover w-full transition-transform duration-500 ease-out aspect-[16/10] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+								loading="lazy"
+								sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)"
+								src={study.image}
+							/>
+						</div>
+
+						<div class="flex flex-col flex-1 p-6 sm:p-8">
+							<h3
+								class="text-2xl font-bold tracking-tight text-navy-700 group-hover:underline sm:text-3xl"
+							>
+								{study.title}
+							</h3>
+							<p class="mt-3 text-base leading-7 text-gray-600">
+								{study.description}
+							</p>
+
+							{#if metrics.length > 0}
+								<dl class="grid grid-cols-2 gap-4 pt-5 mt-6 border-t border-blue-200">
+									{#each metrics as metric (metric.label)}
+										<div>
+											<dt class="text-xs font-bold tracking-[0.14em] text-orange-700 uppercase">
+												{metric.label}
+											</dt>
+											<dd class="mt-1 text-lg font-bold tracking-tight text-navy-700 sm:text-xl">
+												{metric.value}
+											</dd>
+										</div>
+									{/each}
+								</dl>
+							{/if}
+
+							<span
+								class="inline-flex items-center pt-6 mt-auto text-sm font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 group-hover:text-blue-500"
+							>
+								Read the {study.title} case study
+								<LinkArrow class="ml-2" />
+							</span>
+						</div>
+					</a>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
+
+{#if featuredTestimonialStudy?.testimonial}
+	<section
+		class="px-4 py-16 bg-navy-800 sm:px-6 md:py-24 lg:px-8"
+		style="content-visibility: auto; contain-intrinsic-size: auto 420px;"
+	>
+		<div class="mx-auto max-w-4xl">
+			<p class="text-sm font-bold tracking-[0.16em] text-orange-300 uppercase">Client feedback</p>
+			<figure class="mt-6">
+				<blockquote
+					class="text-2xl font-semibold tracking-tight leading-snug text-white sm:text-3xl lg:text-4xl lg:leading-tight"
+				>
+					“{featuredTestimonialStudy.testimonial.quote}”
+				</blockquote>
+				<figcaption
+					class="flex flex-wrap gap-x-6 gap-y-4 justify-between items-center pt-6 mt-8 border-t border-navy-600"
+				>
+					<div>
+						<p class="text-lg font-bold text-white">
+							{featuredTestimonialStudy.testimonial.author}
+						</p>
+						{#if featuredTestimonialStudy.testimonial.company}
+							<p class="text-sm text-navy-200">
+								{featuredTestimonialStudy.testimonial.company}
+							</p>
+						{/if}
+					</div>
+					<a
+						class="inline-flex items-center text-sm font-semibold text-white underline decoration-blue-300 underline-offset-4 hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+						href={resolve(`case-studies/${featuredTestimonialStudy.slug}`)}
+					>
+						See how we built it
+						<LinkArrow class="ml-2" />
+					</a>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+{/if}
+
 <div style="content-visibility: auto; contain-intrinsic-size: auto 600px;">
 	<Brands />
 </div>

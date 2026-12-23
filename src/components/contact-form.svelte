@@ -3,13 +3,24 @@
   import clsx from "clsx";
   import Turnstile from "./turnstile.svelte";
 
+  const projectTypes = [
+    "Website",
+    "Custom web app",
+    "Mobile app",
+    "SEO & performance",
+    "Not sure yet",
+  ] as const;
+
   let turnstile: ReturnType<typeof Turnstile> | undefined = $state();
 
   let submitted = $state(false);
   let isSubmitting = $state(false);
-  let errors: Record<string, string> = {};
   let errorMessage = $state("");
-  let touched: Record<string, boolean> = {};
+  let selectedProjectType = $state<string | null>(null);
+
+  const toggleProjectType = (option: string) => {
+    selectedProjectType = selectedProjectType === option ? null : option;
+  };
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -28,13 +39,18 @@
       return;
     }
 
+    const rawMessage = String(formData.get("message") ?? "").trim();
+    const message = selectedProjectType
+      ? `Project type: ${selectedProjectType}\n\n${rawMessage}`
+      : rawMessage;
+
     const payload = {
       firstName: formData.get("firstName"),
       lastName: formData.get("lastName"),
       email: formData.get("email"),
       company: formData.get("company"),
       phone: formData.get("phone"),
-      message: formData.get("message"),
+      message,
       turnstileToken,
     };
 
@@ -76,7 +92,33 @@
   name="contact"
   onsubmit={handleSubmit}
 >
-  <div class="flex flex-wrap -mx-3 mt-8 mb-6">
+  <fieldset class="mt-8 mb-6">
+    <legend class="block mb-3 text-xs font-bold tracking-[0.16em] text-navy-700 uppercase">
+      What are you looking for?
+      <span class="font-normal tracking-normal text-gray-500 normal-case">(optional)</span>
+    </legend>
+    <div class="flex flex-wrap gap-2">
+      {#each projectTypes as option (option)}
+        {@const isSelected = selectedProjectType === option}
+        <button
+          aria-pressed={isSelected}
+          class={clsx(
+            "py-2 px-3.5 text-sm font-semibold rounded-full border transition-colors",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
+            isSelected
+              ? "text-white bg-navy-700 border-navy-700 hover:bg-navy-600"
+              : "text-navy-700 bg-white border-blue-200 hover:bg-blue-50 hover:border-blue-400",
+          )}
+          onclick={() => toggleProjectType(option)}
+          type="button"
+        >
+          {option}
+        </button>
+      {/each}
+    </div>
+  </fieldset>
+
+  <div class="flex flex-wrap -mx-3 mb-6">
     <div class="px-3 mb-6 w-full md:mb-0 md:w-1/2">
       <label
         class="block mb-2 text-xs font-bold tracking-[0.16em] text-navy-700 uppercase"
@@ -86,6 +128,7 @@
       </label>
       <input
         aria-required="true"
+        autocomplete="given-name"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="firstName"
         name="firstName"
@@ -93,11 +136,6 @@
         required
         type="text"
       />
-      <p class="px-2 pt-1 text-xs font-medium text-orange-700">
-        {#if errors.firstName && touched.firstName}
-          {errors.firstName}
-        {/if}
-      </p>
     </div>
     <div class="px-3 w-full md:w-1/2">
       <label
@@ -108,6 +146,7 @@
       </label>
       <input
         aria-required="true"
+        autocomplete="family-name"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="lastName"
         name="lastName"
@@ -115,11 +154,6 @@
         required
         type="text"
       />
-      <p class="px-2 pt-1 text-xs font-medium text-orange-700">
-        {#if errors.lastName && touched.lastName}
-          {errors.lastName}
-        {/if}
-      </p>
     </div>
   </div>
   <div class="flex flex-wrap -mx-3 mb-6">
@@ -132,6 +166,7 @@
       </label>
       <input
         aria-required="true"
+        autocomplete="email"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="email"
         name="email"
@@ -139,9 +174,6 @@
         required
         type="email"
       />
-      {#if errors.email && touched.email}
-        {errors.email}
-      {/if}
     </div>
   </div>
   <div class="flex flex-wrap -mx-3 mb-6">
@@ -153,15 +185,13 @@
         Company
       </label>
       <input
+        autocomplete="organization"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="company"
         name="company"
         placeholder="Company Name"
         type="text"
       />
-      {#if errors.company && touched.company}
-        {errors.company}
-      {/if}
     </div>
     <div class="px-3 w-full md:w-1/2">
       <label
@@ -171,15 +201,13 @@
         Phone Number
       </label>
       <input
+        autocomplete="tel"
         class="block py-3 px-4 w-full text-base text-navy-800 bg-white rounded-lg border border-blue-200 appearance-none transition-colors placeholder:text-gray-400 focus:border-blue-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
         id="phone"
         name="phone"
         placeholder="801-111-2222"
-        type="text"
+        type="tel"
       />
-      {#if errors.phone && touched.phone}
-        {errors.phone}
-      {/if}
     </div>
   </div>
   <div class="flex flex-wrap -mx-3 mb-6">
@@ -197,27 +225,25 @@
         name="message"
         placeholder="Please give us details about what you're trying to accomplish"
         required
-        rows={10}
+        rows={5}
       ></textarea>
-      <p class="px-2 pt-1 text-xs font-medium text-orange-700">
-        {#if errors.message && touched.message}
-          {errors.message}
-        {/if}
-      </p>
     </div>
   </div>
   <div class="flex justify-start mb-6 sm:justify-end">
     <Turnstile bind:this={turnstile} />
   </div>
   {#if errorMessage}
-    <p class="pb-3 text-sm font-medium text-orange-700">
+    <p class="pb-3 text-sm font-medium text-orange-700" role="alert">
       {errorMessage}
     </p>
   {/if}
-  <div class="flex justify-start sm:justify-end">
+  <div class="flex flex-col gap-3 items-start sm:flex-row sm:justify-between sm:items-center">
+    <p class="text-sm text-gray-600">
+      Direct to Michael Bonner · Replies within 1 business day · No obligation
+    </p>
     <button
       class={clsx(
-        "py-3 px-6 w-full text-base font-semibold text-white bg-orange-700 rounded-lg transition-colors",
+        "py-3 px-6 w-full text-base font-semibold text-white bg-orange-700 rounded-lg transition-colors shrink-0",
         "sm:w-auto",
         "hover:bg-orange-600",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600",
@@ -239,5 +265,20 @@
     <p class="mt-3 text-base leading-7 text-gray-600">
       We'll get back to you within one business day.
     </p>
+    <div class="pt-6 mt-6 border-t border-blue-200">
+      <p class="text-base font-semibold text-navy-700">Want to get on the calendar now?</p>
+      <p class="mt-1 text-sm leading-6 text-gray-600">
+        Skip the email back-and-forth and pick a time that works for you.
+      </p>
+      <a
+        class="inline-flex gap-2 items-center py-3 px-5 mt-4 text-base font-semibold text-white bg-navy-700 rounded-lg transition-colors hover:bg-navy-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
+        href="https://bookameetingtime.com/book/michael-bonner/bootpack-project-discussion-198efa?utm_source=bootpack_website_contact_thanks"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Book a 30-minute call
+        <span class="sr-only"> (opens a new tab)</span>
+      </a>
+    </div>
   </div>
 </div>
