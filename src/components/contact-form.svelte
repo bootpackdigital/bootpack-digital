@@ -27,6 +27,7 @@
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
+      trackEvent("contact_form_error", { reason: "captcha_missing" });
       return;
     }
 

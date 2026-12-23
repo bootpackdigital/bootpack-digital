@@ -39,6 +39,7 @@
 
     if (!turnstileToken) {
       errorMessage = "Please complete the captcha before submitting";
+      trackEvent("free_website_error", { reason: "captcha_missing" });
       return;
     }
 
@@ -77,11 +78,16 @@
         errorMessage =
           data?.error ??
           "Oops! There was a problem submitting your application";
+        trackEvent("free_website_error", {
+          reason: "api_error",
+          status: response.status,
+        });
         turnstile?.reset();
       }
     } catch (error) {
       console.error(error);
       errorMessage = "Oops! There was a problem submitting your application";
+      trackEvent("free_website_error", { reason: "network_error" });
       turnstile?.reset();
     } finally {
       isSubmitting = false;

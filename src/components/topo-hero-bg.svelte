@@ -279,7 +279,6 @@
     href="/images/blue-topo.svg"
     as="image"
     type="image/svg+xml"
-    fetchpriority="high"
   />
 </svelte:head>
 

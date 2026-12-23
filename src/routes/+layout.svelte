@@ -42,11 +42,13 @@
 		if (shallow && type === 'goto') return;
 
 		if (typeof window !== 'undefined') {
-			window.dataLayer = window.dataLayer || [];
-			window.dataLayer.push({
-				event: 'page_view',
-				page_path: window.location.pathname
-			});
+			if (type !== 'enter') {
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({
+					event: 'virtual_page_view',
+					page_path: window.location.pathname
+				});
+			}
 
 			if (PUBLIC_POSTHOG_ENABLED !== 'false' && posthogInstance) {
 				lastPostHogPageviewUrl = window.location.href;
@@ -123,8 +125,7 @@
 			sameAs: [
 				'https://www.facebook.com/michaelwbonner',
 				'https://www.instagram.com/michael__bonner/',
-				'https://github.com/michaelbonner',
-				'https://g.page/bootpack'
+				'https://github.com/michaelbonner'
 			]
 		},
 		foundingDate: '2019',

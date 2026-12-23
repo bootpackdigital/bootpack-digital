@@ -218,13 +218,13 @@ for (const [url, status, location] of /** @type {RedirectEntry[]} */ (redirects)
 
 const IMMUTABLE_CACHE_CONTROL = 'public,max-age=31536000,immutable';
 
+// Keep in sync with src/hooks.server.ts (which handles SSR and API responses).
 const HTML_SECURITY_HEADERS = {
 	'content-security-policy':
-		"frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self'",
+		"frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net; frame-ancestors 'self'",
 	'x-content-type-options': 'nosniff',
-	'x-frame-options': 'DENY',
-	'referrer-policy': 'strict-origin-when-cross-origin',
-	'x-xss-protection': '1; mode=block'
+	'x-frame-options': 'SAMEORIGIN',
+	'referrer-policy': 'strict-origin-when-cross-origin'
 };
 
 /**
