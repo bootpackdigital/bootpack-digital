@@ -42,6 +42,7 @@
 
 <svelte:head>
 	<title>{page.status === 404 ? 'Page not found' : page.error?.message} | Bootpack Digital</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <div class="overflow-hidden relative bg-blue-50">

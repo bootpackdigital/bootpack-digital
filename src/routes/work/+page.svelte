@@ -318,7 +318,7 @@
 
 <Seo
 	title="Web Design & Development Portfolio from Bootpack Digital"
-	description="Explore websites, mobile apps, and custom software designed and developed by Bootpack Digital."
+	description="Explore custom websites, mobile apps, and software built by Bootpack Digital for Primary Children's Hospital, National Energy Foundation, and more."
 	canonical="/work"
 	ogImage="/og-work.jpg"
 	ogImageAlt="Bootpack Digital web design and development portfolio"

@@ -5,6 +5,7 @@
 	import LinkArrow from '../../../components/link-arrow.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import TopoHeroBg from '../../../components/topo-hero-bg.svelte';
+	import { buildCaseStudyJsonLd } from '#lib/seo/schema.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -12,52 +13,14 @@
 	let ogImage = $derived(data.ogImage);
 	let relatedServices = $derived(data.relatedServices);
 
-	const jsonLd = $derived([
-		{
-			'@context': 'https://schema.org',
-			'@type': 'Article',
-			headline: caseStudy.title,
-			description: caseStudy.description,
-			image: `https://bootpackdigital.com${ogImage}`,
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/bpd-color-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Home',
-					item: 'https://bootpackdigital.com/'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'Case Studies',
-					item: 'https://bootpackdigital.com/case-studies'
-				},
-				{
-					'@type': 'ListItem',
-					position: 3,
-					name: caseStudy.title,
-					item: `https://bootpackdigital.com/case-studies/${caseStudy.slug}`
-				}
-			]
-		}
-	]);
+	const jsonLd = $derived(
+		buildCaseStudyJsonLd({
+			slug: caseStudy.slug,
+			title: caseStudy.title,
+			description: caseStudy.seoDescription ?? caseStudy.description,
+			image: ogImage
+		})
+	);
 </script>
 
 <Seo

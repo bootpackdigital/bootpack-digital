@@ -2,55 +2,18 @@
 	import ContactBanner from '../../../components/contact-banner.svelte';
 	import Seo from '../../../components/seo.svelte';
 	import Breadcrumbs from '../../../components/breadcrumbs.svelte';
+	import { buildBlogPostingJsonLd } from '#lib/seo/schema.js';
 	import thumbnail from '../../../images/rapid-iteration-with-ai.jpg?enhanced';
 	const datePublished = '2026-02-06';
 
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: 'Rapid product iteration with AI',
-			datePublished,
-			dateModified: datePublished,
-			description:
-				'How we build working prototypes in isolated sandboxes so clients can test an idea and learn from it before committing to a full build.',
-			mainEntityOfPage: {
-				'@type': 'WebPage',
-				'@id': 'https://bootpackdigital.com/blog/ai-product-iteration'
-			},
-			author: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				url: 'https://bootpackdigital.com'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'Bootpack Digital',
-				logo: {
-					'@type': 'ImageObject',
-					url: 'https://bootpackdigital.com/images/bootpack-horizontal.png'
-				}
-			}
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Blog',
-					item: 'https://bootpackdigital.com/blog'
-				},
-				{
-					'@type': 'ListItem',
-					position: 2,
-					name: 'Rapid product iteration with AI',
-					item: 'https://bootpackdigital.com/blog/ai-product-iteration'
-				}
-			]
-		}
-	];
+	const jsonLd = buildBlogPostingJsonLd({
+		slug: 'ai-product-iteration',
+		headline: 'Rapid product iteration with AI',
+		description:
+			'How we build working prototypes in isolated sandboxes so clients can test an idea and learn from it before committing to a full build.',
+		datePublished,
+		image: '/og-blog-ai-product-iteration.jpg'
+	});
 </script>
 
 <Seo
