@@ -149,7 +149,7 @@
 			aria-labelledby={`${project.id}-title`}
 			class="grid scroll-mt-8 items-center gap-10 border-b border-blue-100 py-14 last:border-0 lg:grid-cols-2 lg:gap-16 lg:py-20"
 		>
-			<div class:lg:order-2={index % 2 !== 0}>
+			<div class={{ "lg:order-2": index % 2 !== 0 }}>
 				<p class="mb-3 text-sm font-semibold tracking-wider text-blue-700 uppercase">
 					{project.category}
 				</p>
@@ -185,7 +185,7 @@
 						>{/if}
 				</div>
 			</div>
-			<figure class="min-w-0" class:lg:order-1={index % 2 !== 0}>
+			<figure class={["min-w-0", { "lg:order-1": index % 2 !== 0 }]}>
 				{#if project.image}
 					<a
 						aria-label={`View ${project.name} on GitHub`}

@@ -102,12 +102,11 @@
     </legend>
     <div class="flex flex-wrap gap-2">
       {#each projectTypes as option (option)}
-        {@const isSelected = selectedProjectType === option}
         <label
           class={clsx(
             "py-2 px-3.5 text-sm font-semibold rounded-full border transition-colors cursor-pointer",
             "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy-600",
-            isSelected
+            selectedProjectType === option
               ? "text-white bg-navy-700 border-navy-700 hover:bg-navy-600"
               : "text-navy-700 bg-white border-blue-200 hover:bg-blue-50 hover:border-blue-400",
           )}
