@@ -5,6 +5,13 @@ export type ServiceSlug =
 	| 'mobile-apps'
 	| 'seo';
 
+export type ServiceExample = {
+	title: string;
+	eyebrow: string;
+	description: string;
+	links: { label: string; href: string; srContext?: string }[];
+};
+
 export type Service = {
 	id: string;
 	slug: ServiceSlug;
@@ -21,6 +28,7 @@ export type Service = {
 	tags: string[];
 	faqs: { question: string; answer: string }[];
 	relatedCaseStudySlugs: string[];
+	shippedExamples?: ServiceExample[];
 	path: string;
 };
 
@@ -173,30 +181,35 @@ export const services: Service[] = [
 		shortTitle: 'Mobile apps',
 		seoTitle: 'Mobile App Development in Utah | Bootpack Digital',
 		seoDescription:
-			'iOS and Android mobile app development in Salt Lake City, Utah. One shared React Native codebase, native device features, and full App Store submission.',
-		heroHeadline: 'iOS and Android apps shipped from one shared codebase',
+			'Native iOS (Swift) and Android (Kotlin) app development in Salt Lake City, Utah, plus React Native when it fits. App Store and Google Play launch included.',
+		heroHeadline: 'Native iOS and Android apps built in Swift and Kotlin',
 		summary:
-			'iOS and Android apps that feel native on both platforms. We design for the phone first, build on a shared codebase so you are not paying twice for the same feature, and walk the release through App Store and Play Store review with you.',
+			'We build native iOS apps in Swift and Android apps in Kotlin, backed by a shared API so both platforms stay in sync. When a cross-platform React Native build is the better fit, we do that too. Either way, we design for the phone first and walk the release through App Store and Google Play review with you.',
 		shortSummary:
-			'iOS and Android apps from one codebase, shipped through App Store and Play Store review.',
+			'Native Swift and Kotlin apps (plus React Native when it fits), shipped to both stores.',
 		deliverables: [
-			'iOS and Android apps from one codebase',
-			'Offline support, push notifications, and deep links',
-			'Native device features like camera, location, and biometrics',
-			'App Store and Google Play submission and review',
-			'Over the air updates and crash monitoring'
+			'Native iOS (Swift / SwiftUI) and Android (Kotlin / Jetpack Compose) apps',
+			'Cross-platform React Native apps when a shared codebase is the right fit',
+			'Shared backend APIs, offline support, push notifications, and deep links',
+			'Platform features like Home Screen widgets, camera, location, and biometrics',
+			'App Store and Google Play submission, review, and ongoing OS updates'
 		],
 		idealFor: [
-			'Teams launching a consumer or companion mobile app that needs to ship on both iOS and Android without doubling the budget',
-			'Businesses with field teams or customers who need fast mobile access, push notifications, or offline capability',
-			'Product owners who want one partner to handle UX, API backend, and App Store / Google Play approval'
+			'Teams launching a consumer or companion app that needs true native performance and platform polish on iOS and Android',
+			'Businesses with field teams or customers who need fast mobile access, push notifications, widgets, or offline capability',
+			'Product owners who want one partner to handle UX, the shared API backend, and App Store / Google Play approval'
 		],
-		tags: ['React Native', 'Expo', 'App Store', 'Google Play'],
+		tags: ['Swift', 'Kotlin', 'React Native', 'App Store', 'Google Play'],
 		faqs: [
+			{
+				question: 'Do you build native Swift and Kotlin apps, or React Native?',
+				answer:
+					'Our default is native: Swift and SwiftUI for iOS, and Kotlin and Jetpack Compose for Android, both backed by one shared API. That is how we built What To Do In Salt Lake, Festival Things, and the NEF PAS app. We still use React Native when a single shared codebase is the better fit for a project.'
+			},
 			{
 				question: 'Do we need separate iOS and Android teams?',
 				answer:
-					'No. We build with React Native and Expo so both platforms share one codebase, cutting build and maintenance costs while still supporting native navigation, camera, location, and push notifications.'
+					'No. One team handles design, iOS, Android, and the shared backend API together, keeping timelines predictable and avoiding the cost and handoff overhead of hiring two separate agencies.'
 			},
 			{
 				question: 'Do you handle App Store and Google Play submissions?',
@@ -210,6 +223,43 @@ export const services: Service[] = [
 			}
 		],
 		relatedCaseStudySlugs: ['what-to-do-in-salt-lake'],
+		shippedExamples: [
+			{
+				title: 'NEF PAS',
+				eyebrow: 'Swift · Kotlin',
+				description:
+					'A native iOS and Android app for National Energy Foundation educators to manage school presentations, schedules, teacher documentation, and reconciliation forms, with offline sync.',
+				links: [
+					{
+						label: 'App Store',
+						href: 'https://apps.apple.com/us/app/nef-pas/id6830773384',
+						srContext: 'listing for NEF PAS'
+					},
+					{
+						label: 'Google Play',
+						href: 'https://play.google.com/store/apps/details?id=org.nef1.pas',
+						srContext: 'listing for NEF PAS'
+					}
+				]
+			},
+			{
+				title: 'Festival Things',
+				eyebrow: 'Swift · Kotlin',
+				description:
+					'A music festival planning app built natively in Swift and Kotlin so friend groups can compare artist picks, spot overlapping sets, and coordinate festival weekends together.',
+				links: [
+					{
+						label: 'App Store',
+						href: 'https://apps.apple.com/app/festival-things/id6818937353',
+						srContext: 'listing for Festival Things'
+					},
+					{
+						label: 'Visit Festival Things',
+						href: 'https://festival-things.com/'
+					}
+				]
+			}
+		],
 		path: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'
 	},
 	{
