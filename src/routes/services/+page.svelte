@@ -40,9 +40,9 @@
 				'Yes. We build native iOS apps in Swift and Android apps in Kotlin backed by a shared API, and we also build cross-platform React Native apps when a single shared codebase is the better fit. Either way, we handle App Store and Google Play submission.'
 		},
 		{
-			question: 'Is SEO included, or is it a separate service?',
+			question: 'Are SEO, AEO, and GEO included, or is that a separate service?',
 			answer:
-				'The technical foundation is included in every site we build: fast page loads, semantic markup, structured data, clean URLs, and correct metadata. Ongoing SEO work such as audits, content strategy, and reporting is a separate engagement.'
+				'We include the technical base in every site we build: fast page loads, semantic HTML, Schema.org structured data, clean URLs, and accurate metadata. Ongoing audits, page structure work for AI answers, and reporting are a separate engagement.'
 		},
 		{
 			question: 'What does a project cost?',
@@ -66,7 +66,7 @@
 		'@type': 'CollectionPage',
 		name: 'Services',
 		description:
-			'Design, web development, custom software, mobile app development, and SEO services from Bootpack Digital in Salt Lake City, Utah.',
+			'Design, web development, custom software, mobile app development, and SEO, AEO, and GEO services from Bootpack Digital in Salt Lake City, Utah.',
 		url: 'https://bootpackdigital.com/services',
 		mainEntity: {
 			'@type': 'ItemList',
@@ -100,11 +100,11 @@
 </script>
 
 <Seo
-	title="Design, Development, and SEO Services | Bootpack Digital"
-	description="Design and development for web and mobile applications, plus SEO built into every project. A Salt Lake City studio shipping websites, apps, and custom software."
+	title="Design, Dev, SEO, AEO & GEO Services | Bootpack Digital"
+	description="Web, mobile, and custom software design and development, plus technical SEO, AEO, and GEO built into every site we ship from Salt Lake City."
 	canonical="/services"
 	ogImage="/og-services.jpg"
-	ogImageAlt="Bootpack Digital design, development, and SEO services"
+	ogImageAlt="Bootpack Digital design, development, and SEO, AEO, and GEO services"
 	jsonLd={[servicesJsonLd, faqJsonLd]}
 />
 
@@ -255,7 +255,7 @@
 						class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
 						href={resolve('/services/[slug]', { slug: service.slug })}
 					>
-						Explore {service.shortTitle.toLowerCase()} details
+						Explore {service.inlineLabel ?? service.shortTitle.toLowerCase()} details
 						<LinkArrow class="ml-2" />
 					</a>
 

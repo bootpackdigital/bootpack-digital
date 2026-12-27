@@ -18,6 +18,7 @@ export type Service = {
 	eyebrow: string;
 	title: string;
 	shortTitle: string;
+	inlineLabel?: string;
 	seoTitle: string;
 	seoDescription: string;
 	heroHeadline: string;
@@ -265,45 +266,52 @@ export const services: Service[] = [
 	{
 		id: 'seo',
 		slug: 'seo',
-		eyebrow: 'SEO',
-		title: 'Search engine optimization',
-		shortTitle: 'SEO',
-		seoTitle: 'Technical SEO Services in Utah | Bootpack Digital',
+		eyebrow: 'Search',
+		title: 'SEO, AEO, and GEO',
+		shortTitle: 'SEO, AEO & GEO',
+		inlineLabel: 'SEO, AEO, and GEO',
+		seoTitle: 'Technical SEO, AEO & GEO Services in Utah | Bootpack Digital',
 		seoDescription:
-			'Technical SEO and Core Web Vitals optimization in Salt Lake City, Utah. Clean markup, structured data, site speed, and local SEO built to grow traffic.',
-		heroHeadline: 'Technical SEO and site speed built in from the ground up',
+			'Technical SEO, AEO, and GEO services in Salt Lake City, Utah. Clean HTML, Schema.org data, fast pages, and local SEO for search engines and AI answers.',
+		heroHeadline: 'Technical SEO, AEO, and GEO built in from day one',
 		summary:
-			'SEO is not something we bolt on at the end. Clean markup, fast pages, sensible URLs, and real structured data go into every site we build. When you need more than the foundation, we run the audit, fix what is broken, and track what the changes actually did to your traffic.',
+			'We build search and AI visibility into the code from the start. That covers technical SEO, Answer Engine Optimization, and Generative Engine Optimization, or AEO and GEO. Every site we ship has semantic HTML, fast page loads, clear URLs, and Schema.org structured data so Google Search, AI Overviews, ChatGPT, Claude, and Perplexity can read and cite your pages. When an existing site needs help, we audit it, fix crawl and markup issues, and track what changes in traffic and leads.',
 		shortSummary:
-			'Technical audits, Core Web Vitals, and structured data, built in rather than bolted on.',
+			'Technical SEO, AEO, and GEO built into the markup so search engines and AI tools find and cite you.',
 		deliverables: [
-			'Technical SEO audits and fixes',
-			'Core Web Vitals and page speed work',
-			'Structured data and rich result markup',
-			'On page optimization and information architecture',
+			'Technical SEO audits and codebase fixes',
+			'AEO and GEO work for AI Overviews, ChatGPT, Claude, and Perplexity',
+			'Core Web Vitals and page speed optimization',
+			'Schema.org structured data, entity markup, and FAQ schema',
+			'Answer-ready page structure, internal linking, and crawler access',
 			'Local SEO, Google Business Profile, and analytics setup'
 		],
 		idealFor: [
-			'Businesses with a good offering whose website is invisible in local or national search results',
-			'Teams planning a redesign or domain migration who want to protect and grow existing rankings',
-			'Site owners seeing slow Core Web Vitals, crawl errors, or thin service pages that fail to convert organic visitors'
+			'Businesses with a strong offering whose site does not show up in Google search or AI answers',
+			'Teams planning a redesign or domain migration who want to protect existing rankings',
+			'Site owners dealing with slow Core Web Vitals, crawl errors, or service pages that fail to answer buyer questions'
 		],
-		tags: ['Technical SEO', 'Core Web Vitals', 'Schema.org', 'Local SEO'],
+		tags: ['Technical SEO', 'AEO', 'GEO', 'Core Web Vitals', 'Schema.org', 'Local SEO'],
 		faqs: [
+			{
+				question: 'What are AEO and GEO, and how do they relate to SEO?',
+				answer:
+					'AEO stands for Answer Engine Optimization and GEO stands for Generative Engine Optimization. Both focus on getting your business cited in direct answers from AI Overviews, ChatGPT, Claude, and Perplexity. They rely on the same technical base as good SEO: clean server-rendered HTML, clear answers on your key pages, accurate Schema.org markup, and consistent business details across the web.'
+			},
 			{
 				question: 'How is technical SEO different from buying blog posts?',
 				answer:
-					'Content cannot rank well on a slow, poorly structured site. We fix the underlying engineering, including page speed, semantic HTML, internal linking, canonicals, sitemaps, and Schema.org markup, so search engines and visitors both get a fast, clear experience.'
+					'Content cannot rank or get cited on a slow, poorly structured site. We fix the underlying engineering first, including page speed, semantic HTML, internal linking, canonicals, sitemaps, and Schema.org markup, so search engines, AI crawlers, and visitors all get a fast, clear page.'
 			},
 			{
 				question: 'Can you audit and fix our existing website without a full rebuild?',
 				answer:
-					'Yes. We start by measuring what is actually holding your site back, prioritize the highest-impact fixes, and implement them directly in your codebase when possible.'
+					'Yes. We measure what is holding your site back, prioritize the highest-impact fixes, and implement them directly in your codebase when possible.'
 			},
 			{
-				question: 'How do you measure whether SEO work is paying off?',
+				question: 'How do you measure whether SEO, AEO, and GEO work is paying off?',
 				answer:
-					'We track real business outcomes alongside search metrics: Search Console impressions and clicks for commercial keywords, Core Web Vitals scores, and inquiries generated from organic pages.'
+					'We track business outcomes alongside search metrics. That includes Search Console impressions and clicks for commercial keywords, Core Web Vitals scores, citations and referral traffic from AI tools, and inquiries from organic pages.'
 			}
 		],
 		relatedCaseStudySlugs: [],

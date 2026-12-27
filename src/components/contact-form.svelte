@@ -9,7 +9,7 @@
     "Website",
     "Custom web app",
     "Mobile app",
-    "SEO & performance",
+    "SEO, AEO & GEO",
     "Not sure yet",
   ] as const;
 

@@ -175,7 +175,11 @@
 					name: 'Mobile App Development',
 					description: 'Custom mobile app development services.'
 				},
-				{ name: 'SEO', description: 'Custom SEO services.' }
+				{
+					name: 'SEO, AEO, and GEO',
+					description:
+						'Technical SEO, Answer Engine Optimization, and Generative Engine Optimization services.'
+				}
 			].map((service) => ({
 				'@type': 'Offer',
 				itemOffered: {

@@ -304,7 +304,7 @@
 			<div>
 				<p class="text-sm font-bold tracking-[0.16em] text-orange-700 uppercase">Questions</p>
 				<h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-700 sm:text-4xl">
-					Common questions about {service.shortTitle.toLowerCase()}
+					Common questions about {service.inlineLabel ?? service.shortTitle.toLowerCase()}
 				</h2>
 				<p class="mt-5 text-base leading-7 text-gray-600">
 					Have a question specific to your timeline, stack, or budget? Send us a note and we'll give
@@ -381,7 +381,7 @@
 </section>
 
 <ContactBanner
-	textLine1="Need help with {service.shortTitle.toLowerCase()}?"
+	textLine1="Need help with {service.inlineLabel ?? service.shortTitle.toLowerCase()}?"
 	textLine2="Tell us what you're trying to ship."
 	bgColor="bg-navy-100"
 />
