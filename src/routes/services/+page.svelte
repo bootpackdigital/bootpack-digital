@@ -37,7 +37,7 @@
 		{
 			question: 'Can you build for both iOS and Android?',
 			answer:
-				'Yes. We build cross platform apps that ship to the App Store and Google Play from a single codebase, so a feature gets designed and built once instead of twice.'
+				'Yes. We build native iOS apps in Swift and Android apps in Kotlin backed by a shared API, and we also build cross-platform React Native apps when a single shared codebase is the better fit. Either way, we handle App Store and Google Play submission.'
 		},
 		{
 			question: 'Is SEO included, or is it a separate service?',

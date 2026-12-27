@@ -11,6 +11,7 @@
 	let { data }: { data: PageData } = $props();
 	let service = $derived(data.service);
 	let relatedCaseStudies = $derived(data.relatedCaseStudies);
+	let shippedExamples = $derived(service.shippedExamples ?? []);
 	let otherServices = $derived(data.otherServices);
 
 	const jsonLd = $derived([
@@ -198,14 +199,14 @@
 	</div>
 </section>
 
-{#if relatedCaseStudies.length > 0}
+{#if relatedCaseStudies.length > 0 || shippedExamples.length > 0}
 	<section class="px-4 py-16 bg-blue-50 sm:px-6 md:py-24 lg:px-8">
 		<div class="mx-auto max-w-7xl">
 			<div class="grid gap-6 items-end mb-12 md:grid-cols-[1fr_auto] md:mb-16">
 				<div>
 					<p class="text-sm font-bold tracking-[0.16em] text-orange-700 uppercase">Proof</p>
 					<h2 class="mt-3 text-3xl font-bold tracking-tight text-navy-700 sm:text-4xl">
-						Related case studies
+						{shippedExamples.length > 0 ? "Work we've shipped" : 'Related case studies'}
 					</h2>
 				</div>
 				<a
@@ -217,19 +218,81 @@
 				</a>
 			</div>
 
-			<div class="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+			<div class="grid gap-x-8 gap-y-12 items-start lg:grid-cols-2">
 				{#each relatedCaseStudies as study (study.slug)}
-					<ContentListCard
-						class="p-6 bg-white rounded-2xl border border-blue-200"
-						description={study.description}
-						href={resolve('/case-studies/[slug]', { slug: study.slug })}
-						image={study.image}
-						linkText="Read the full case study"
-						metadata={{ kind: 'label', text: 'Case study' }}
-						sizes="(min-width: 1280px) 560px, (min-width: 1024px) calc(50vw - 64px), calc(100vw - 64px)"
-						title={study.title}
-					/>
+					<div class="p-6 bg-white rounded-2xl border border-blue-200">
+						<ContentListCard
+							class="pt-0 border-t-0"
+							description={study.description}
+							href={resolve('/case-studies/[slug]', { slug: study.slug })}
+							image={study.image}
+							linkText="Read the full case study"
+							metadata={{ kind: 'label', text: 'Case study' }}
+							sizes="(min-width: 1280px) 560px, (min-width: 1024px) calc(50vw - 64px), calc(100vw - 64px)"
+							title={study.title}
+						/>
+						{#if study.appStore || study.playStore}
+							<div class="flex flex-wrap gap-x-6 gap-y-3 items-center pt-4 mt-2 border-t border-blue-100">
+								{#if study.appStore}
+									<a
+										class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+										href={study.appStore}
+										rel="noopener noreferrer"
+										target="_blank"
+									>
+										App Store
+										<LinkArrow class="ml-1.5" />
+										<span class="sr-only"> listing for {study.title} (opens a new tab)</span>
+									</a>
+								{/if}
+								{#if study.playStore}
+									<a
+										class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+										href={study.playStore}
+										rel="noopener noreferrer"
+										target="_blank"
+									>
+										Google Play
+										<LinkArrow class="ml-1.5" />
+										<span class="sr-only"> listing for {study.title} (opens a new tab)</span>
+									</a>
+								{/if}
+							</div>
+						{/if}
+					</div>
 				{/each}
+
+				{#if shippedExamples.length > 0}
+					<div class="grid gap-y-12 lg:gap-6">
+						{#each shippedExamples as example (example.title)}
+							<article class="p-6 bg-white rounded-2xl border border-blue-200">
+								<p class="text-xs font-bold tracking-[0.16em] text-orange-700 uppercase">
+									{example.eyebrow}
+								</p>
+								<h3 class="mt-3 text-2xl font-bold tracking-tight leading-tight text-navy-800">
+									{example.title}
+								</h3>
+								<p class="mt-4 text-base leading-7 text-gray-600">{example.description}</p>
+								<div class="flex flex-wrap gap-x-6 gap-y-3 items-center mt-6">
+									{#each example.links as link (link.href)}
+										<a
+											class="inline-flex items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-600"
+											href={link.href}
+											rel="noopener noreferrer"
+											target="_blank"
+										>
+											{link.label}
+											<LinkArrow class="ml-1.5" />
+											<span class="sr-only">
+												{link.srContext ? ` ${link.srContext} (opens a new tab)` : ' (opens a new tab)'}
+											</span>
+										</a>
+									{/each}
+								</div>
+							</article>
+						{/each}
+					</div>
+				{/if}
 			</div>
 		</div>
 	</section>
