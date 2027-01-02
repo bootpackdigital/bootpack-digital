@@ -24,15 +24,15 @@
 	"devDependencies": {
 		"@fontsource-variable/figtree": "^5.3.1",
 		"@playwright/test": "^1.66.1",
-		"@sveltejs/adapter-bun": "^1.0.4",
+		"@sveltejs/adapter-bun": "^1.1.0",
 		"@sveltejs/enhanced-img": "^1.0.2",
-		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/kit": "^3.7.1",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.12",
 		"drizzle-kit": "^0.31.11",
-		"eslint-plugin-svelte": "^3.24.1",
+		"eslint-plugin-svelte": "^3.26.0",
 		"lefthook": "^2.3.3",
 		"svelte-check": "^4.8.2",
 		"svelte-obfuscate": "^0.3.0",
@@ -46,9 +46,9 @@
 	"dependencies": {
 		"clsx": "^2.1.1",
 		"drizzle-orm": "^0.45.4",
-		"postgres": "^4.3.0",
-		"posthog-js": "^1.467.9",
-		"svelte": "^5.63.0"
+		"postgres": "^4.4.0",
+		"posthog-js": "^1.469.0",
+		"svelte": "^5.64.0"
 	},
 	"packageManager": "bun@1.4.4",
 	"imports": {
